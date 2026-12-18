@@ -1,4 +1,4 @@
-const C = 'dexlite-v39-deteksi-wajah-cepat';
+const C = 'dexlite-v40-fokus-game-nonton-belajar-jogging';
 /* Cache pengenal wajah: nama tetap, TIDAK dihapus saat versi aplikasi naik,
    supaya script + model wajah tidak perlu diunduh ulang tiap update. */
 const FACE_CACHE = 'dexlite-face-v1';
