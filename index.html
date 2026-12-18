@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f4f7"><title>Dexlite AI</title>
-<meta name="dexlite-version" content="dexlite-v56-card-coding">
+<meta name="dexlite-version" content="dexlite-v58-hero-malam-kontras">
 <script>try{var _t=localStorage.getItem("wpr_theme");if(_t==="dark"||(!_t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/tiny_face_detector_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/tiny_face_detector_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_landmark_68_tiny_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_landmark_68_tiny_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-shard2"><script id="faceApiScript" async fetchpriority="high" src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script><script>if((location.protocol==="http:"||location.protocol==="https:")&&"serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1552,6 +1552,37 @@ html[data-theme="dark"] .welcome-badge::before{background:#101014}
 .welcome-line i{background:linear-gradient(90deg,#101014,#8a8a94,#ffffff)}
 html[data-theme="dark"] .welcome-line{background:rgba(255,255,255,.16)}
 html[data-theme="dark"] .welcome-line i{background:linear-gradient(90deg,#ffffff,#9a9aa4,#101014)}
+
+/* ---- v58: kontras hero Beranda mode malam ----
+   Panel hero sebelumnya hardcoded terang (putih .86/.48) tanpa override malam,
+   jadi judul putih (--ink malam) hilang di atas abu terang. Panel dibuat gelap,
+   judul/tanggal/subteks eksplisit terang kontras. */
+html[data-theme="dark"] .heroRow{
+background:radial-gradient(120% 100% at 100% 0%,rgba(255,255,255,.14),transparent 60%),
+linear-gradient(155deg,rgba(52,52,60,.94),rgba(24,24,30,.94));
+border-color:rgba(255,255,255,.16);
+box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -16px 28px rgba(0,0,0,.32);
+color:#f5f5f7}
+html[data-theme="dark"] .heroRow::before{
+background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 34%)}
+html[data-theme="dark"] .heroRow::after{
+background:radial-gradient(closest-side,rgba(255,255,255,.20),transparent)}
+html[data-theme="dark"] #greeting{color:#ffffff}
+html[data-theme="dark"] #date{color:#d6d6de}
+html[data-theme="dark"] #date::before{background:#ffffff;
+box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+html[data-theme="dark"] .heroText .muted,
+html[data-theme="dark"] header .muted{color:#cfcfd8}
+/* Keadaan kosong Impianku tetap rapi & terbaca di malam (dan tidak melebar) */
+.homeGoalEmpty{box-sizing:border-box;max-width:100%}
+.homeGoalEmpty b,.homeGoalEmpty span{overflow-wrap:break-word}
+html[data-theme="dark"] .homeGoalEmpty{color:#f5f5f7;
+background:radial-gradient(120% 90% at 100% 0%,rgba(16,185,129,.22),transparent 55%),
+linear-gradient(168deg,rgba(42,48,46,.96),rgba(22,26,25,.94));
+border-color:rgba(255,255,255,.16);
+box-shadow:0 18px 42px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] .homeGoalEmpty b{color:#ffffff}
+html[data-theme="dark"] .homeGoalEmpty span{color:#cfcfd8}
 </style></head><body data-room="home">
 <div id="faceHidden" aria-hidden="true"><video id="faceVideo" autoplay playsinline muted></video></div><div id="faceToast" class="hidden" role="status"><span id="faceStatus"></span></div>
 <section id="lock" class="lock"><div class="lock-inner">
@@ -2078,9 +2109,10 @@ function initGoalFan(){const el=$('goals');if(!el||!D.goals.length)return;const 
 function renderHomeGoals(){const el=$('homeGoals');if(!el)return;const dots=$('homeGoalDots'),hint=$('homeGoalHint'),cnt=$('homeGoalCount');const goals=D.goals||[];el.classList.toggle('isEmpty',!goals.length);if(cnt)cnt.textContent=goals.length?goals.length+' impian':'Belum ada';if(dots)dots.style.display=goals.length?'flex':'none';if(hint)hint.style.display=goals.length?'block':'none';el.innerHTML=goals.map(g=>{const target=+g.target||0,saved=+g.saved||0;const p=target?Math.min(100,Math.round(saved/target*100)):0;const px=target?Math.min(100,Math.floor(saved/target*100)):0;const cells=Array.from({length:100},(_,i)=>'<i class="'+(i<px?'open':'')+'"></i>').join('');return `<button class="homeGoalCard" onclick="go('save')" aria-label="Impian ${escG(g.name)}, ${p}% tercapai, ${rp(saved)} dari ${rp(target)}. Ketuk untuk membuka Tabungan"><span class="homeGoalPhoto">${g.photo?`<img src="${escG(g.photo)}" alt="Foto impian ${escG(g.name)}">`:'<span class="homeGoalNoPhoto"><span class="coin">Rp</span><span>Foto impianmu di sini</span></span>'}<span class="pixelGrid">${cells}</span><span class="homeGoalShade"></span><span class="homeGoalApp">${escG(g.app||'Tabungan')}</span><span class="homeGoalPct"><b>${p}%</b><span>tercapai</span></span></span><span class="homeGoalBody"><span class="homeGoalName">${escG(g.name)}</span><span class="homeGoalMoney"><b>${rp(saved)}</b><span>dari ${rp(target)}</span></span><span class="homeGoalBar"><i style="width:${p}%"></i></span></span></button>`}).join('')||'<button class="homeGoalEmpty" onclick="go(\'save\')"><b>Belum ada impian</b><span>Tambah impian pertamamu, kasih foto dan targetnya. Fotonya jadi piksel yang terbuka tiap kamu nabung, dan card-nya muncul di sini.</span><em>Tambah impian</em></button>';requestAnimationFrame(()=>initHomeGoalFan())}
 function initHomeGoalFan(){const el=$('homeGoals');if(!el)return;const count=(D.goals||[]).length;if(!count){initFan(el,0);return}const dots=$('homeGoalDots');if(dots&&dots.children.length!==count)dots.innerHTML=Array.from({length:count},()=>'<i></i>').join('');initFan(el,count,{dots:dots,drop:22,rot:6})}
 function quickAmt(btn,amt){const card=btn.closest('.goalCard');const input=card?card.querySelector('input[type=number]'):null;if(input){input.value=amt;input.focus()}}
-const SAVE_APPS={DANA:{pkg:'id.dana',store:'https://play.google.com/store/apps/details?id=id.dana'},GoPay:{pkg:'com.gojek.gopay',store:'https://play.google.com/store/apps/details?id=com.gojek.gopay'},SeaBank:{pkg:'id.co.bankbkemobile.digitalbank',store:'https://play.google.com/store/apps/details?id=id.co.bankbkemobile.digitalbank'},OVO:{pkg:'ovo.id',store:'https://play.google.com/store/apps/details?id=ovo.id'}};
+function openAndroidApp(pkg,fallback){const fb=fallback||location.href.split('#')[0];if(/Android/i.test(navigator.userAgent)){location.href='intent://open/#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;category=android.intent.category.BROWSABLE;category=android.intent.category.DEFAULT;launchFlags=0x10000000;package='+pkg+';S.browser_fallback_url='+encodeURIComponent(fb)+';end';return true}return false}
+const SAVE_APPS={DANA:{pkg:'id.dana'},GoPay:{pkg:'com.gojek.gopay'},SeaBank:{pkg:'id.co.bankbkemobile.digitalbank'},OVO:{pkg:'ovo.id'}};
 async function copyNominal(amt){try{await navigator.clipboard.writeText(String(amt));return true}catch(e){try{const t=document.createElement('textarea');t.value=String(amt);t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();return true}catch(e2){return false}}}
-async function depositApp(btn,id,app){const g=D.goals.find(x=>x.id===id);if(!g)return;const card=btn&&btn.closest?btn.closest('.goalCard'):null;const input=card?card.querySelector('input[type=number]'):null;const amt=input?+input.value:0;if(!amt||amt<=0)return alert('Isi nominal dulu, baru pilih aplikasinya');await copyNominal(amt);g.app=app;D.pendingDeposit={goalId:id,amt:amt,app:app,ts:Date.now()};save();renderPendingDep();const info=SAVE_APPS[app];if(info){if(/Android/i.test(navigator.userAgent))location.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+info.pkg+';S.browser_fallback_url='+encodeURIComponent(info.store)+';end';else open(info.store,'_blank')}else{const box=$('pendingDep');if(box)box.scrollIntoView({behavior:'smooth',block:'center'})}}
+function depositApp(btn,id,app){const g=D.goals.find(x=>x.id===id);if(!g)return;const card=btn&&btn.closest?btn.closest('.goalCard'):null;const input=card?card.querySelector('input[type=number]'):null;const amt=input?+input.value:0;if(!amt||amt<=0)return alert('Isi nominal dulu, baru pilih aplikasinya');copyNominal(amt);g.app=app;D.pendingDeposit={goalId:id,amt:amt,app:app,ts:Date.now()};save();renderPendingDep();const info=SAVE_APPS[app];if(info){if(!openAndroidApp(info.pkg))alert('Nominal sudah disalin. Buka aplikasi '+app+' dari ikon di HP-mu, lalu balik ke sini dan pencet Sudah nabung.')}else{const box=$('pendingDep');if(box)box.scrollIntoView({behavior:'smooth',block:'center'})}}
 function deposit(btn,id){const g=D.goals.find(x=>x.id===id);return depositApp(btn,id,g?g.app:'Lainnya')}
 function renderPendingDep(){const box=$('pendingDep');if(!box)return;const p=D.pendingDeposit;if(!p){box.innerHTML='';return}const g=D.goals.find(x=>x.id===p.goalId);box.innerHTML='<div class="pendingCard"><b>Sudah nabung '+rp(p.amt)+' di '+escG(p.app)+(g?' buat '+escG(g.name):'')+'?</b><span>Nominalnya tadi sudah disalin. Kalau sudah transfer atau top up di aplikasinya, pencet Sudah nabung biar setoranmu tercatat dan pikselnya terbuka.</span><div class="row"><button class="btn main" onclick="confirmDeposit()">Sudah nabung</button><button class="btn" onclick="cancelDeposit()">Belum</button></div></div>'}
 function confirmDeposit(){const p=D.pendingDeposit;if(!p)return;const g=D.goals.find(x=>x.id===p.goalId);if(g)g.saved+=p.amt;D.pendingDeposit=null;save();render()}
@@ -2156,7 +2188,7 @@ function trainingPlan(){const l=D.profile.level||'Pemula';const plans={Pemula:['
 function renderTraining(){const today=new Date().toISOString().slice(0,10);D.trainingDone=D.trainingDone||{};const done=D.trainingDone[today]||[];$('trainInfo').textContent='Level '+(D.profile.level||'Pemula')+' - centang yang sudah selesai hari ini.';$('training').innerHTML=trainingPlan().map((t,i)=>'<label style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)"><input type="checkbox" style="width:22px;height:22px;flex:none" '+(done.includes(i)?'checked':'')+' onchange="toggleTraining('+i+',this.checked)"><span style="'+(done.includes(i)?'text-decoration:line-through;opacity:.6':'')+'">'+t+'</span></label>').join('')}
 function toggleTraining(i,on){const today=new Date().toISOString().slice(0,10);D.trainingDone=D.trainingDone||{};let done=D.trainingDone[today]||[];done=on?[...new Set([...done,i])]:done.filter(x=>x!==i);D.trainingDone[today]=done;save();renderTraining()}
 function saveProfile(){const a=+$('age').value,w=+$('weight').value,h=+$('height').value,act=$('activity').value;if(!a||!w||!h)return alert('Isi umur, BB, TB dulu');let level='Pemula',plan='jalan cepat 10 menit + jogging ringan 1 menit bergantian, 3x seminggu';if(act==='aktif'){level='Aktif';plan='jogging 25–35 menit, 4x seminggu'}else if(act==='kadang'){level='Menengah';plan='jogging 15–25 menit, 3x seminggu'}D.profile={a,w,h,act,level,plan};save();render()}
-function openAuvalys(){if(/Android/i.test(navigator.userAgent))location.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.auvalys.music;S.browser_fallback_url=https%3A%2F%2Fauvalys.id%2F;end';else open('https://auvalys.id/','_blank')}
+function openAuvalys(){if(!openAndroidApp('com.auvalys.music','https://auvalys.id/'))open('https://auvalys.id/','_blank')}
 let watch=null,points=[],startT=0,dist=0;function hav(a,b){const R=6371000,d=x=>x*Math.PI/180,la=d(b.lat-a.lat),lo=d(b.lng-a.lng),s=Math.sin(la/2)**2+Math.cos(d(a.lat))*Math.cos(d(b.lat))*Math.sin(lo/2)**2;return 2*R*Math.asin(Math.sqrt(s))}
 function drawRoute(pts,upto){const c=$('map'),x=c.getContext('2d');x.fillStyle='#0b0b0b';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#333';for(let i=0;i<c.width;i+=52){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke()}for(let i=0;i<c.height;i+=52){x.beginPath();x.moveTo(0,i);x.lineTo(c.width,i);x.stroke()}if(!pts||pts.length<2){x.fillStyle='#aaa';x.font='18px system-ui';x.fillText('Rute akan tergambar di sini',24,42);return}const n=upto||pts.length,la=pts.map(p=>p.lat),lo=pts.map(p=>p.lng),a=Math.min(...la),b=Math.max(...la),d=Math.min(...lo),e=Math.max(...lo),px=p=>[30+(p.lng-d)/((e-d)||1e-9)*460,310-(p.lat-a)/((b-a)||1e-9)*280];x.strokeStyle='#fff';x.lineWidth=6;x.lineJoin='round';x.beginPath();pts.slice(0,n).forEach((p,i)=>{const[q,r]=px(p);i?x.lineTo(q,r):x.moveTo(q,r)});x.stroke();const[q,r]=px(pts[n-1]);x.fillStyle='#fff';x.beginPath();x.arc(q,r,10,0,7);x.fill()}
 function startJog(){points=[];dist=0;startT=Date.now();if(!navigator.geolocation)return alert('GPS tidak tersedia');watch=navigator.geolocation.watchPosition(p=>{const pt={lat:p.coords.latitude,lng:p.coords.longitude};if(points.length)dist+=hav(points[points.length-1],pt);points.push(pt);drawRoute(points);$('jogStat').textContent='Jarak '+(dist/1000).toFixed(2)+' km • '+Math.round((Date.now()-startT)/1000)+' detik'},()=>alert('Izin lokasi ditolak, rute tidak tergambar'),{enableHighAccuracy:true})}
@@ -2192,7 +2224,7 @@ function startStar(){starScore=0;const box=$('starBox');const place=()=>{box.inn
 function hitStar(){starScore++;$('starMsg').textContent='Skor '+starScore;window._placeStar()}
 
 /* v54: game bawaan dari screenshot Ruru, dibuka langsung ke aplikasinya
-   lewat intent launcher Android; fallback halaman Google Play resmi. */
+   lewat intent launcher Android; fallback balik ke Dexlite sendiri, tanpa Play Store (v57). */
 const BUILTIN_GAMES=[
 {name:'Arrow Puzzle',desc:'Puzzle panah santai',pkg:'com.easybrain.arrow.puzzle.game',mark:'➤',color:'#f59e0b'},
 {name:'Block Blast',desc:'Susun blok, pecahkan baris',pkg:'com.block.juggle',mark:'▦',color:'#7c3aed'},
@@ -2207,9 +2239,7 @@ const BUILTIN_GAMES=[
 ];
 function visibleCustomGames(){const built=new Set(BUILTIN_GAMES.map(g=>watchKey(g.name)));return (D.games||[]).map((g,i)=>({g,i})).filter(x=>!built.has(watchKey(x.g&&x.g.name)))}
 function gameCount(){return BUILTIN_GAMES.length+visibleCustomGames().length}
-function openBuiltinGame(i){const g=BUILTIN_GAMES[i];if(!g)return;const play='https://play.google.com/store/apps/details?id='+g.pkg;
-if(/Android/i.test(navigator.userAgent))location.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;category=android.intent.category.BROWSABLE;category=android.intent.category.DEFAULT;package='+g.pkg+';S.browser_fallback_url='+encodeURIComponent(play)+';end';
-else open(play,'_blank')}
+function openBuiltinGame(i){const g=BUILTIN_GAMES[i];if(!g)return;if(!openAndroidApp(g.pkg))alert('Buka '+g.name+' dari ikon gamenya di HP-mu ya.')}
 function initGameCards(){initFanCards($('games'),gameCount())}
 function renderGames(){const builtins=BUILTIN_GAMES.map((g,i)=>`<div class="gameCard" role="button" tabindex="0" aria-label="Main ${escG(g.name)}" onclick="openBuiltinGame(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBuiltinGame(${i})}" style="--wc:${g.color}"><div class="cover"><span class="gameMark" aria-hidden="true">${escG(g.mark)}</span><b>${escG(g.name)}</b></div><div class="body"><p class="gameDesc">${escG(g.desc)}</p><button class="btn" onclick="event.stopPropagation();openBuiltinGame(${i})">Main sekarang</button></div></div>`).join('');
 const custom=visibleCustomGames().map(({g,i})=>`<div class="gameCard"><div class="cover">${g.cover?`<img src="${escG(g.cover)}" alt="">`:''}<b>${escG(g.name)}</b></div><div class="body"><div class="row"><button class="btn" onclick="open('${escG(g.url)}','_blank')">Main sekarang</button><button class="btn dark" onclick="D.games[${i}].fav=!D.games[${i}].fav;save();render()">${g.fav?'★ Favorit':'☆ Favorit'}</button></div><button class="btn dark" onclick="D.games.splice(${i},1);save();render()">Hapus</button></div></div>`).join('');
