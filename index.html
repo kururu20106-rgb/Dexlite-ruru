@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f4f7"><title>Dexlite AI</title>
-<meta name="dexlite-version" content="dexlite-v42-fokus-dll">
+<meta name="dexlite-version" content="dexlite-v46-animasi-halus-penyambutan">
 <script>try{var _t=localStorage.getItem("wpr_theme");if(_t==="dark"||(!_t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/tiny_face_detector_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/tiny_face_detector_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_landmark_68_tiny_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_landmark_68_tiny_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-shard2"><script id="faceApiScript" async fetchpriority="high" src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script><script>if((location.protocol==="http:"||location.protocol==="https:")&&"serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1138,6 +1138,350 @@ background:color-mix(in srgb,var(--focus-a,#4338ca) 24%,rgba(255,255,255,.06));b
 html[data-theme="dark"] #focusMsg{color:color-mix(in srgb,var(--focus-a,#4338ca) 45%,#fff)}
 html[data-theme="dark"] .focusSumBox{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.focusTile,.focusBar>i{transition:none}}
+
+/* ============================================================
+   v44 ROMBAK — LIQUID GLASS CAIR + PENATAAN BARU + WELCOME
+   Tambahan di atas v42. JS/ID/class lama tidak diubah.
+   ============================================================ */
+:root{--spring:cubic-bezier(.34,1.45,.5,1);--liq:cubic-bezier(.3,.9,.3,1)}
+
+/* ---- 1. Latar cair: 3 blob morphing melayang ---- */
+html::before,html::after,#glow{content:"";position:fixed;z-index:-1;pointer-events:none;will-change:transform,border-radius}
+html::before{width:560px;height:560px;left:-190px;top:4vh;
+background:radial-gradient(closest-side at 40% 40%,rgba(99,102,241,.34),rgba(99,102,241,0));
+animation:liqA 24s var(--liq) infinite alternate}
+html::after{width:520px;height:520px;right:-190px;bottom:6vh;
+background:radial-gradient(closest-side at 60% 60%,rgba(236,72,153,.26),rgba(236,72,153,0));
+animation:liqB 28s var(--liq) infinite alternate}
+#glow{width:520px;height:420px;top:-170px;opacity:.20;
+background:radial-gradient(closest-side,var(--accent),transparent);
+animation:liqC 18s var(--liq) infinite alternate}
+@keyframes liqA{0%{border-radius:50% 50% 50% 50%}50%{border-radius:62% 38% 55% 45%/48% 60% 40% 52%}
+100%{border-radius:40% 60% 44% 56%/58% 42% 58% 42%;transform:translate3d(130px,110px,0) scale(1.2) rotate(40deg)}}
+@keyframes liqB{0%{border-radius:50%}50%{border-radius:44% 56% 38% 62%/60% 44% 56% 40%}
+100%{border-radius:60% 40% 58% 42%/42% 56% 44% 58%;transform:translate3d(-120px,-100px,0) scale(1.16) rotate(-35deg)}}
+@keyframes liqC{from{transform:translateX(-50%) scale(1);border-radius:50%}
+to{transform:translateX(-44%) scale(1.14);border-radius:58% 42% 50% 50%/46% 56% 44% 54%}}
+html[data-theme="dark"]::before,html[data-theme="dark"]::after{opacity:.5}
+
+/* ---- 2. Header pill: kaca tebal + kilau ---- */
+.topPill{padding:9px 18px 9px 9px;
+background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.40));
+backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);
+box-shadow:0 16px 38px rgba(16,16,20,.12),inset 0 1px 0 #fff,inset 0 -8px 16px rgba(255,255,255,.18)}
+
+/* ---- 3. Hero Beranda jadi panel kaca besar ---- */
+.heroRow{position:relative;overflow:hidden;margin:14px 0 6px;padding:26px 22px 24px;border-radius:40px;
+background:radial-gradient(120% 100% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),
+linear-gradient(155deg,rgba(255,255,255,.86),rgba(255,255,255,.48));
+border:1px solid rgba(255,255,255,.85);
+box-shadow:0 24px 50px rgba(16,16,20,.10),inset 2px 2px 3px rgba(255,255,255,.9),inset -2px -2px 5px rgba(255,255,255,.35);
+animation:heroIn .8s var(--liq) both}
+.heroRow::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 34%)}
+.heroRow::after{content:"";position:absolute;width:200px;height:200px;right:-70px;top:-70px;pointer-events:none;
+background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 35%,transparent),transparent);
+animation:liqC 12s var(--liq) infinite alternate}
+.heroText,.avatar{position:relative;z-index:1}
+#greeting{font-size:clamp(34px,10vw,46px);letter-spacing:-.04em}
+.avatar{width:70px;height:70px;animation:floatSoft 6s ease-in-out infinite}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes floatSoft{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* ---- 4. Chip ringkasan: baris geser kaca ---- */
+.homeChips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:16px -16px 2px;padding:6px 16px 14px;scrollbar-width:none}
+.homeChips::-webkit-scrollbar{display:none}
+.homeChips span{flex:0 0 auto;max-width:74%;scroll-snap-align:start;border-radius:999px;padding:13px 18px;
+animation:cardIn .6s var(--liq) both}
+.homeChips span:nth-child(2){animation-delay:.08s}.homeChips span:nth-child(3){animation-delay:.16s}
+
+/* ---- 5. Card halaman: kaca asli (blur) + tepi cahaya ---- */
+section[data-page]>.card{backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5)}
+html:not([data-theme="dark"]) .card,html:not([data-theme="dark"]) .tile.t0,html:not([data-theme="dark"]) .gameCard,
+html:not([data-theme="dark"]) .goalCard,html:not([data-theme="dark"]) .homeChips span{
+box-shadow:var(--glass-sh),inset 0 0 0 1px color-mix(in srgb,var(--accent) 7%,transparent),
+inset 2px 2px 3px rgba(255,255,255,.85),inset -2px -2px 4px rgba(255,255,255,.35)}
+.card>h2{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.025em}
+.card>h2::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;
+background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.card::after,.gameCard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+background-size:260% 100%;background-position:130% 0;opacity:0;transition:background-position .9s var(--liq),opacity .4s}
+.card:active::after,.gameCard:active::after{background-position:-30% 0;opacity:1}
+
+/* ---- 6. Judul & input ---- */
+section[data-page]>h1{font-size:clamp(32px,9.5vw,40px);animation:cardIn .6s var(--liq) both}
+section[data-page]>h1::before{background-size:200% 100%;
+background-image:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 40%,#fff),var(--accent));
+animation:barFlow 4.5s linear infinite}
+@keyframes barFlow{to{background-position:-200% 0}}
+html:not([data-theme="dark"]) #app input,html:not([data-theme="dark"]) #app select,html:not([data-theme="dark"]) #app textarea{
+border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);
+box-shadow:inset 0 2px 4px rgba(16,16,20,.05),inset 0 1px 0 #fff,0 6px 16px rgba(16,16,20,.05)}
+input,select,textarea{transition:border-color .25s,box-shadow .3s var(--liq),background-color .25s}
+input:focus,select:focus,textarea:focus{background-color:rgba(255,255,255,.95)}
+
+/* ---- 7. Stagger muncul bertahap ---- */
+section[data-page]>*:nth-child(2){animation-delay:.05s}section[data-page]>*:nth-child(3){animation-delay:.10s}
+section[data-page]>*:nth-child(4){animation-delay:.15s}section[data-page]>*:nth-child(5){animation-delay:.20s}
+section[data-page]>*:nth-child(n+6){animation-delay:.26s}
+
+/* ---- 8. Sentuhan cair: membal + riak air ---- */
+.btn,.chips button,.homeChips span,.badge,.tile .open{transition:transform .4s var(--spring),box-shadow .3s,opacity .25s,background-color .3s}
+.btn:active,.chips button:active,.tile .open:active{transform:scale(.94)}
+.tile,.gameCard{transition:scale .35s var(--spring)}.tile:active,.gameCard:active{scale:.975}
+.btn,.chips button,.tile{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;
+transform:scale(0);animation:ripple .7s var(--liq) forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@media (hover:hover){.card,.gameCard{transition:translate .35s var(--liq),box-shadow .35s}
+.card:hover,.gameCard{translate:0 0}.card:hover,.gameCard:hover{translate:0 -3px}.tile:hover{translate:0 -5px}
+.card:hover::after,.gameCard:hover::after{background-position:-30% 0;opacity:1}}
+
+/* ---- 9. ANIMASI PENYAMBUTAN: air cair + riak + logo mendarat ---- */
+#welcome{overflow:hidden;transition:opacity .6s var(--liq),visibility .6s}
+#welcome::before,#welcome::after{content:"";position:absolute;pointer-events:none;border-radius:50%;opacity:0}
+#welcome::before{width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;
+background:radial-gradient(closest-side,rgba(99,102,241,.45),transparent)}
+#welcome::after{width:64vmax;height:64vmax;right:-24vmax;bottom:-22vmax;
+background:radial-gradient(closest-side,rgba(236,72,153,.38),transparent)}
+#welcome.show::before{animation:wBlobA 2.8s var(--liq) both}
+#welcome.show::after{animation:wBlobB 2.8s var(--liq) both}
+@keyframes wBlobA{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:.9;transform:translate(8vmax,10vmax) scale(1.1);border-radius:58% 42% 50% 50%/46% 58% 42% 54%}}
+@keyframes wBlobB{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:.9;transform:translate(-8vmax,-10vmax) scale(1.1);border-radius:44% 56% 52% 48%/58% 44% 56% 42%}}
+.welcome-ring{border:0;width:300px;height:300px;margin:-150px 0 0 -150px}
+.welcome-ring::before,.welcome-ring::after{content:"";position:absolute;inset:0;border-radius:50%;
+border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 30px rgba(99,102,241,.25),inset 0 0 24px rgba(255,255,255,.5);opacity:0}
+.welcome-ring::after{inset:0}
+#welcome.show .welcome-ring{animation:none}
+#welcome.show .welcome-ring::before{animation:wRipple 2.2s var(--liq) .35s both}
+#welcome.show .welcome-ring::after{animation:wRipple 2.2s var(--liq) .75s both}
+@keyframes wRipple{0%{opacity:.95;transform:scale(.35)}100%{opacity:0;transform:scale(1.9)}}
+.welcome-logo{position:relative;box-shadow:0 0 0 10px rgba(255,255,255,.35),0 0 0 22px rgba(255,255,255,.16),0 26px 56px rgba(16,16,20,.26),inset 0 1px 0 rgba(255,255,255,.9)}
+#welcome.show .welcome-logo{animation:wLogo 1.1s var(--spring) .1s both}
+@keyframes wLogo{0%{opacity:0;transform:translateY(-60px) scale(.3);filter:blur(14px)}
+60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+#welcomeTitle{background:linear-gradient(100deg,#101014 38%,#6366f1 50%,#101014 62%);background-size:260% 100%;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+#welcome.show #welcomeTitle{animation:wTitle 1s var(--liq) .55s both,wShine 2.2s linear .9s both}
+@keyframes wTitle{from{opacity:0;transform:translateY(22px);filter:blur(10px);letter-spacing:.12em}to{opacity:1;transform:none;filter:none;letter-spacing:-.03em}}
+@keyframes wShine{from{background-position:120% 0}to{background-position:-60% 0}}
+#welcome.show #welcomeSub{animation:wSub .8s var(--liq) .95s both}
+@keyframes wSub{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html[data-theme="dark"] #welcomeTitle{background-image:linear-gradient(100deg,#f5f5f7 38%,#a5b4fc 50%,#f5f5f7 62%)}
+
+/* ---- 10. Hormati "kurangi gerakan" ---- */
+@media (prefers-reduced-motion:reduce){
+html::before,html::after,#glow,.avatar,.heroRow,.heroRow::after,section[data-page]>h1::before,
+#welcome::before,#welcome::after,.welcome-ring::before,.welcome-ring::after,.welcome-logo,#welcomeTitle,#welcomeSub{animation:none!important}
+.rip{display:none}}
+
+/* ============================================================
+   v45 — REDESAIN TIAP RUANGAN: banner kaca + emoji, kartu seragam,
+   tombol gradien, chat, timer fokus, aksen per ruang.
+   ============================================================ */
+body:not([data-room="home"]) #glow{opacity:.26;width:700px;height:460px}
+
+/* ---- Banner judul ruang (kaca + badge emoji) ---- */
+section[data-page]:not([data-page="home"])>h1:not([class]){position:relative;display:flex;align-items:center;overflow:hidden;
+min-height:96px;margin:14px 0 16px;padding:22px 96px 22px 24px;border-radius:36px;
+font-size:clamp(26px,7.6vw,34px);line-height:1.1;font-weight:850;letter-spacing:-.035em;
+background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 62%),
+linear-gradient(155deg,rgba(255,255,255,.88),rgba(255,255,255,.46));
+border:1px solid rgba(255,255,255,.86);
+box-shadow:0 22px 46px rgba(16,16,20,.10),inset 2px 2px 3px rgba(255,255,255,.9),inset -2px -2px 5px rgba(255,255,255,.35)}
+section[data-page]:not([data-page="home"])>h1:not([class])::before{content:"";position:absolute;inset:0;margin:0;width:auto;height:auto;
+border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 40%);box-shadow:none;animation:none}
+section[data-page]:not([data-page="home"])>h1:not([class])::after{content:"✨";position:absolute;right:18px;top:50%;
+width:60px;height:60px;margin-top:-30px;display:grid;place-items:center;font-size:30px;border-radius:22px;
+background:linear-gradient(155deg,rgba(255,255,255,.95),color-mix(in srgb,var(--accent) 16%,rgba(255,255,255,.6)));
+border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 24px color-mix(in srgb,var(--accent) 26%,transparent),inset 0 1px 0 #fff;
+animation:floatSoft 5s ease-in-out infinite}
+[data-page="save"]>h1::after{content:"💰"!important}[data-page="jog"]>h1::after{content:"🏃"!important}
+[data-page="note"]>h1::after{content:"📝"!important}[data-page="cal"]>h1::after{content:"📅"!important}
+[data-page="ai"]>h1::after{content:"✨"!important}[data-page="focus"]>h1::after{content:"🎯"!important}
+[data-page="sell"]>h1::after{content:"🏷️"!important}[data-page="game"]>h1::after{content:"🎮"!important}
+[data-page="memory"]>h1::after{content:"💞"!important}[data-page="shop"]>h1::after{content:"🛍️"!important}
+[data-page="idea"]>h1::after{content:"💡"!important}[data-page="project"]>h1::after{content:"🧩"!important}
+[data-page="cashier"]>h1::after{content:"🧾"!important}[data-page="gallery"]>h1::after{content:"🖼️"!important}
+[data-page="backup"]>h1::after{content:"☁️"!important}[data-page="cctv"]>h1::after{content:"📹"!important}
+[data-page="smart"]>h1::after{content:"🏠"!important}[data-page="cyber"]>h1::after{content:"🛡️"!important}
+[data-page="settings"]>h1::after{content:"⚙️"!important}[data-page="reminder"]>h1::after{content:"⏰"!important}
+section[data-page]>p.muted{margin:0 6px 18px;font-size:14.5px;line-height:1.6}
+
+/* ---- Header ruang bergaya (Nonton / Musik / Belajar) ---- */
+.roomHead{border-radius:36px;padding:28px 24px 26px}
+.roomHead h1{font-size:clamp(26px,7.4vw,32px);line-height:1.12}
+[data-page="watch"] .roomHead{background:radial-gradient(110% 120% at 100% 0%,rgba(236,72,153,.55),transparent 58%),linear-gradient(158deg,#26202a,#0a0a0d 72%)}
+[data-page="music"] .roomHead{background:radial-gradient(110% 120% at 100% 0%,rgba(37,99,235,.55),transparent 58%),linear-gradient(158deg,#1c2230,#0a0a0d 72%)}
+[data-page="study"] .roomHead{background:radial-gradient(110% 120% at 100% 0%,rgba(101,163,13,.50),transparent 58%),linear-gradient(158deg,#222a1c,#0a0a0d 72%)}
+
+/* ---- Kartu isi halaman seragam & lega ---- */
+section[data-page]>.card{border-radius:32px;padding:22px 20px}
+section[data-page]>.card+.card{margin-top:2px}
+label{margin:14px 4px 7px;font-size:12.5px;letter-spacing:.02em}
+.grid{gap:12px}.grid label{margin-top:4px}
+
+/* ---- Tombol: gradien aksen + kilau; versi .dark jadi kaca ---- */
+#app .btn:not(.dark):not(.main){background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 78%,#fff),var(--accent) 70%);
+box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+html:not([data-theme="dark"]) #app .btn.dark{background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(255,255,255,.5));
+border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(16,16,20,.08),inset 0 1px 0 #fff;color:var(--ink)}
+.row{gap:12px}.quickRow{gap:12px}
+.btn{font-size:15px;letter-spacing:-.005em}
+
+/* ---- Chip pilihan & badge ---- */
+.chips{gap:9px;margin:0 0 18px}
+.chips button{padding:11px 18px}
+.chips button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent));color:#fff;border-color:transparent}
+.badge{padding:10px 16px;border-radius:999px}
+
+/* ---- Progress bar kaca ---- */
+.bar{height:12px;background:rgba(16,16,20,.08);box-shadow:inset 0 2px 4px rgba(16,16,20,.08)}
+.bar>i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 50%,#fff));
+box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 40%,transparent);transition:width .9s var(--liq)}
+
+/* ---- Asisten: chat modern ---- */
+.chat{gap:12px;padding:6px 2px;min-height:240px}
+.msg{padding:13px 17px;border-radius:24px;font-size:14.5px;animation:msgIn .45s var(--spring) both}
+.msg.ai{background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(255,255,255,.62));border-bottom-left-radius:8px;
+box-shadow:0 8px 20px rgba(16,16,20,.07),inset 0 1px 0 #fff}
+.msg.me{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent));border-bottom-right-radius:8px;
+box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+@keyframes msgIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+
+/* ---- Fokus: jam besar bergradien ---- */
+#focusClock{font-size:clamp(60px,18vw,76px);text-align:center;font-weight:850;
+background:linear-gradient(160deg,var(--ink),color-mix(in srgb,var(--accent) 70%,var(--ink)));
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+html[data-theme="dark"] #focusClock{background-image:linear-gradient(160deg,#fff,color-mix(in srgb,var(--accent) 55%,#fff))}
+
+/* ---- Kartu geser (Tabungan, Nonton, Musik, Kenangan, dll): ujung & cover ---- */
+.gameCard .cover{background:radial-gradient(100% 80% at 50% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+linear-gradient(165deg,rgba(255,255,255,.9),rgba(255,255,255,.4))}
+.gameCard .body{padding:16px 18px 18px}
+.gameCard .cover img,.gameCard .cover video{border-radius:18px;box-shadow:0 12px 26px rgba(16,16,20,.18)}
+canvas{border-radius:24px;box-shadow:0 16px 34px rgba(16,16,20,.18)}
+
+/* ---- Pengaturan & pengingat: baris saklar ---- */
+.checkRow{padding:12px 16px;border-radius:20px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);
+box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(16,16,20,.05);margin:0 0 10px}
+html[data-theme="dark"] .checkRow{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);box-shadow:none}
+
+/* ---- Mode malam untuk elemen baru ---- */
+html[data-theme="dark"] section[data-page]:not([data-page="home"])>h1:not([class]){
+background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 62%),
+linear-gradient(155deg,rgba(54,54,62,.85),rgba(26,26,32,.8));border-color:rgba(255,255,255,.14);
+box-shadow:0 22px 46px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+html[data-theme="dark"] section[data-page]:not([data-page="home"])>h1:not([class])::after{
+background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+html[data-theme="dark"] .msg.ai{background:linear-gradient(155deg,rgba(60,60,68,.9),rgba(34,34,40,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] #app .btn.dark{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#f5f5f7}
+
+@media (prefers-reduced-motion:reduce){section[data-page]>h1::after,.msg{animation:none!important}}
+
+/* ============================================================
+   v46 — ANTIGLITCH + PENYAMBUTAN KOMPLEKS HALUS
+   Semua gerakan hanya transform + opacity (GPU), tanpa filter
+   blur / morph border-radius / background-position beranimasi.
+   ============================================================ */
+html::before,html::after,#glow{will-change:transform;backface-visibility:hidden}
+@keyframes liqA{0%{transform:translate3d(0,0,0) scale(1) rotate(0)}50%{transform:translate3d(70px,60px,0) scale(1.12) rotate(22deg)}100%{transform:translate3d(130px,110px,0) scale(1.2) rotate(40deg)}}
+@keyframes liqB{0%{transform:translate3d(0,0,0) scale(1) rotate(0)}50%{transform:translate3d(-65px,-55px,0) scale(1.09) rotate(-18deg)}100%{transform:translate3d(-120px,-100px,0) scale(1.16) rotate(-35deg)}}
+@keyframes liqC{from{transform:translate3d(-50%,0,0) scale(1)}to{transform:translate3d(-44%,0,0) scale(1.14)}}
+@keyframes heroIn{from{opacity:0;transform:translate3d(0,22px,0) scale(.97)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.fanCard,.fanItem,.card,.gameCard{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fanCard,.fanItem{contain:layout paint}
+
+/* Penyambutan berlapis */
+#welcome{isolation:isolate;contain:layout paint;transition:opacity .55s var(--liq),visibility .55s;background:
+ radial-gradient(90% 55% at 50% 112%,rgba(99,102,241,.20),transparent 62%),
+ radial-gradient(70% 45% at 85% -5%,rgba(236,72,153,.16),transparent 60%),
+ linear-gradient(168deg,#ffffff,#f1f1f4 42%,#dedee5 74%,#c9c9d4)}
+html[data-theme="dark"] #welcome{background:
+ radial-gradient(90% 55% at 50% 112%,rgba(99,102,241,.34),transparent 62%),
+ radial-gradient(70% 45% at 85% -5%,rgba(236,72,153,.24),transparent 60%),
+ linear-gradient(168deg,#17171d,#101014 55%,#08080b)}
+#welcome::before,#welcome::after{width:62vmax;height:62vmax;will-change:transform,opacity}
+#welcome.show::before{animation:wAuroraA 3.6s var(--liq) both}
+#welcome.show::after{animation:wAuroraB 3.6s var(--liq) both}
+@keyframes wAuroraA{0%{opacity:0;transform:translate3d(-6vmax,-4vmax,0) scale(.55)}35%{opacity:1}100%{opacity:.85;transform:translate3d(7vmax,8vmax,0) scale(1.08)}}
+@keyframes wAuroraB{0%{opacity:0;transform:translate3d(6vmax,5vmax,0) scale(.55)}35%{opacity:1}100%{opacity:.8;transform:translate3d(-7vmax,-8vmax,0) scale(1.08)}}
+.welcome-aurora{position:absolute;left:50%;top:44%;width:430px;height:430px;margin:-215px 0 0 -215px;border-radius:50%;pointer-events:none;opacity:0;
+ background:conic-gradient(from 20deg,transparent 0 12%,rgba(99,102,241,.28) 20%,transparent 32% 48%,rgba(236,72,153,.24) 58%,transparent 70% 86%,rgba(56,189,248,.22) 94%,transparent);
+ -webkit-mask:radial-gradient(closest-side,transparent 58%,#000 60%,#000 72%,transparent 74%);mask:radial-gradient(closest-side,transparent 58%,#000 60%,#000 72%,transparent 74%);will-change:transform,opacity}
+#welcome.show .welcome-aurora{animation:wSpinIn 3.6s var(--liq) both}
+@keyframes wSpinIn{0%{opacity:0;transform:scale(.65) rotate(-35deg)}30%{opacity:1}100%{opacity:.9;transform:scale(1.04) rotate(38deg)}}
+.welcome-ring{width:292px;height:292px;margin:-146px 0 0 -146px;top:44%}
+.welcome-ring::before,.welcome-ring::after{box-shadow:none;will-change:transform,opacity}
+#welcome.show .welcome-ring::before{animation:wRipple 2.4s var(--liq) .3s both}
+#welcome.show .welcome-ring::after{animation:wRipple 2.4s var(--liq) .8s both}
+@keyframes wRipple{0%{opacity:.9;transform:scale(.38)}70%{opacity:.28}100%{opacity:0;transform:scale(1.75)}}
+.welcome-orbit{position:absolute;left:50%;top:44%;width:252px;height:252px;margin:-126px 0 0 -126px;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity}
+.welcome-orbit i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(16,16,20,.22)}
+.welcome-orbit i:nth-child(1){transform:rotate(0deg) translateY(-126px);background:#6366f1}
+.welcome-orbit i:nth-child(2){transform:rotate(60deg) translateY(-126px);background:#ec4899;width:7px;height:7px}
+.welcome-orbit i:nth-child(3){transform:rotate(120deg) translateY(-126px);background:#38bdf8}
+.welcome-orbit i:nth-child(4){transform:rotate(180deg) translateY(-126px);background:#f59e0b;width:7px;height:7px}
+.welcome-orbit i:nth-child(5){transform:rotate(240deg) translateY(-126px);background:#10b981}
+.welcome-orbit i:nth-child(6){transform:rotate(300deg) translateY(-126px);background:#a855f7;width:7px;height:7px}
+#welcome.show .welcome-orbit{animation:wOrbit 3.6s var(--liq) both}
+@keyframes wOrbit{0%{opacity:0;transform:scale(.55) rotate(-70deg)}28%{opacity:1}100%{opacity:.95;transform:scale(1) rotate(55deg)}}
+.welcome-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.welcome-particles i{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.9);opacity:0;will-change:transform,opacity}
+.welcome-particles i:nth-child(1){left:14%;top:72%}.welcome-particles i:nth-child(2){left:24%;top:82%;width:4px;height:4px}
+.welcome-particles i:nth-child(3){left:38%;top:88%}.welcome-particles i:nth-child(4){left:55%;top:84%;width:4px;height:4px}
+.welcome-particles i:nth-child(5){left:68%;top:90%}.welcome-particles i:nth-child(6){left:80%;top:78%;width:8px;height:8px}
+.welcome-particles i:nth-child(7){left:88%;top:64%;width:4px;height:4px}.welcome-particles i:nth-child(8){left:8%;top:55%;width:4px;height:4px}
+.welcome-particles i:nth-child(9){left:46%;top:94%;width:5px;height:5px}.welcome-particles i:nth-child(10){left:74%;top:68%}
+#welcome.show .welcome-particles i{animation:wParticle 3.2s var(--liq) both}
+#welcome.show .welcome-particles i:nth-child(2){animation-delay:.25s}#welcome.show .welcome-particles i:nth-child(3){animation-delay:.5s}
+#welcome.show .welcome-particles i:nth-child(4){animation-delay:.15s}#welcome.show .welcome-particles i:nth-child(5){animation-delay:.65s}
+#welcome.show .welcome-particles i:nth-child(6){animation-delay:.4s}#welcome.show .welcome-particles i:nth-child(7){animation-delay:.8s}
+#welcome.show .welcome-particles i:nth-child(8){animation-delay:.55s}#welcome.show .welcome-particles i:nth-child(9){animation-delay:.9s}
+#welcome.show .welcome-particles i:nth-child(10){animation-delay:.35s}
+@keyframes wParticle{0%{opacity:0;transform:translate3d(0,26px,0) scale(.5)}30%{opacity:.95}100%{opacity:0;transform:translate3d(10px,-150px,0) scale(1.15)}}
+.welcome-in{z-index:2;width:min(88vw,420px);padding:34px 24px 30px;border-radius:42px;
+ background:linear-gradient(155deg,rgba(255,255,255,.58),rgba(255,255,255,.22));
+ border:1px solid rgba(255,255,255,.78);
+ box-shadow:0 30px 70px rgba(16,16,20,.16),inset 1px 1px 2px rgba(255,255,255,.95),inset -1px -1px 2px rgba(255,255,255,.35);
+ opacity:0;will-change:transform,opacity}
+html[data-theme="dark"] .welcome-in{background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border-color:rgba(255,255,255,.22)}
+#welcome.show .welcome-in{animation:wPanel 1s var(--liq) .08s both}
+@keyframes wPanel{from{opacity:0;transform:translate3d(0,34px,0) scale(.94)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.welcome-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;margin-bottom:20px;border-radius:999px;
+ background:rgba(16,16,20,.86);color:#fff;font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;opacity:0}
+.welcome-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399}
+#welcome.show .welcome-badge{animation:wFadeUp .7s var(--liq) .35s both}
+.welcome-logo{width:138px;height:138px;overflow:hidden;will-change:transform,opacity}
+.welcome-logo::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:38%;transform:skewX(-18deg) translateX(-160%);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);pointer-events:none}
+#welcome.show .welcome-logo{animation:wLogo 1.15s var(--spring) .22s both}
+#welcome.show .welcome-logo::after{animation:wSweep 1.15s var(--liq) .95s both}
+@keyframes wLogo{0%{opacity:0;transform:translate3d(0,-54px,0) scale(.35) rotate(-10deg)}58%{opacity:1;transform:translate3d(0,5px,0) scale(1.05) rotate(2deg)}78%{transform:translate3d(0,-2px,0) scale(.985) rotate(0)}100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0)}}
+@keyframes wSweep{from{transform:skewX(-18deg) translateX(-160%)}to{transform:skewX(-18deg) translateX(430%)}}
+#welcomeTitle{margin:24px 0 8px;font-size:clamp(25px,7vw,32px);line-height:1.14;background:none;-webkit-text-fill-color:currentColor;color:#101014}
+html[data-theme="dark"] #welcomeTitle{color:#f5f5f7;background:none}
+#welcomeTitle .wWord{display:inline-block;opacity:0;will-change:transform,opacity}
+#welcome.show #welcomeTitle{animation:none}
+#welcome.show #welcomeTitle .wWord{animation:wWord .75s var(--liq) both;animation-delay:calc(.72s + var(--wi)*.13s)}
+@keyframes wWord{from{opacity:0;transform:translate3d(0,24px,0) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.welcome-line{width:132px;height:4px;margin:14px auto 16px;border-radius:999px;overflow:hidden;background:rgba(16,16,20,.10)}
+.welcome-line i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6366f1,#ec4899,#f59e0b);transform:scaleX(0);transform-origin:left;will-change:transform}
+#welcome.show .welcome-line i{animation:wLine 1.7s var(--liq) 1.05s both}
+@keyframes wLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#welcomeSub{opacity:0}
+#welcome.show #welcomeSub{animation:wFadeUp .75s var(--liq) 1.28s both}
+@keyframes wFadeUp{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+#welcome.leaving{opacity:0;visibility:hidden}
+#welcome.leaving .welcome-in{animation:wLeave .5s var(--liq) both}
+@keyframes wLeave{from{opacity:1;transform:translate3d(0,0,0) scale(1)}to{opacity:0;transform:translate3d(0,-18px,0) scale(.965)}}
+@media (prefers-reduced-motion:reduce){
+ .welcome-aurora,.welcome-orbit,.welcome-particles i,.welcome-in,.welcome-badge,.welcome-line i,#welcomeTitle .wWord{animation:none!important}
+ .welcome-in,.welcome-badge,#welcomeSub,#welcomeTitle .wWord{opacity:1!important;transform:none!important}
+ .welcome-line i{transform:scaleX(1)!important}
+}
+
 </style></head><body data-room="home">
 <div id="faceHidden" aria-hidden="true"><video id="faceVideo" autoplay playsinline muted></video></div><div id="faceToast" class="hidden" role="status"><span id="faceStatus"></span></div>
 <section id="lock" class="lock"><div class="lock-inner">
@@ -1153,7 +1497,7 @@ html[data-theme="dark"] .focusSumBox{background:rgba(255,255,255,.08);border-col
 <p class="lock-hint" id="lockHint">Bulatan di atas mendeteksi wajah pemilik.</p>
 </div></section>
 
-<div id="welcome"><div class="welcome-ring"></div><div class="welcome-in"><div class="logoImg welcome-logo" role="img" aria-label="Logo RURU"></div><h1 id="welcomeTitle">Halo tuan</h1><p id="welcomeSub">Dexlite AI siap.</p></div></div><div id="glow"></div><main id="app" class="wrap hidden">
+<div id="welcome" aria-hidden="true"><div class="welcome-aurora"></div><div class="welcome-ring"></div><div class="welcome-orbit"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="welcome-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="welcome-in"><div class="welcome-badge">Dexlite AI</div><div class="logoImg welcome-logo" role="img" aria-label="Logo RURU"></div><h1 id="welcomeTitle">Halo tuan</h1><div class="welcome-line"><i></i></div><p id="welcomeSub">Dexlite AI siap.</p></div></div><div id="glow"></div><main id="app" class="wrap hidden">
 <header class="topHero"><div class="topPill"><div class="logoImg topPillLogo" role="img" aria-label="Logo RURU"></div><div class="topPillText"><b>Dexlite AI</b><span>Halo tuan</span></div><span class="topPillClock" id="homeClock">--.--</span></div><div class="heroRow"><div class="heroText"><p id="date"></p><h1 id="greeting">Selamat siang,<br>Ruru.</h1><p class="muted">24 ruang pribadi dalam satu tempat — dari tabungan sampai asisten. Pindah ruang lewat tombol Menu di bawah.</p></div><div class="logoImg avatar" role="img" aria-label="Logo RURU"></div></div></header>
 
 <section data-page="home">
@@ -1231,7 +1575,7 @@ function changePinFromSettings(){$('app').classList.add('hidden');$('nav').class
 function deletePin(){if(!pinSaved()){refreshPinUI();return}if(!confirm(faceDescriptorSaved()?'Hapus PIN cadangan? Masuk tetap pakai wajah.':'Hapus PIN? Berikutnya kamu harus daftarkan wajah buat masuk.'))return;localStorage.removeItem('wpr_pin');refreshPinUI()}
 async function ringTap(){if(lockMode!=='face'||faceBusy)return;const attempt=++faceAttempt;if(faceDescriptorSaved()){faceUnlock(attempt);return}await registerFace(attempt);if(lockMode==='face'&&attempt===faceAttempt&&faceDescriptorSaved()&&!$('lock').classList.contains('hidden')){sessionStorage.setItem('wpr_open','1');openApp()}}
 function setupLock(){updateLockClock();setInterval(updateLockClock,10000);refreshFaceUI();refreshPinUI();if(sessionStorage.getItem('wpr_open')==='1')openApp();else{preloadFaceModels();if(!autoFaceTried){autoFaceTried=true;setTimeout(()=>{if(lockMode==='face')ringTap()},0)}}}
-function openApp(){lockMode='face';pinReturnToApp=false;$('lock').classList.remove('pin-mode');$('pinPanel').classList.add('hidden');$('facePanel').classList.remove('hidden');$('pinOpenBtn').classList.remove('hidden');$('lock').classList.add('hidden');$('app').classList.remove('hidden');$('nav').classList.remove('hidden');render();layoutOrbit();renderOrbitBtn();const hr=new Date().getHours(),s=hr>=4&&hr<11?'pagi':hr>=11&&hr<15?'siang':hr>=15&&hr<19?'sore':'malam';$('welcomeTitle').textContent='Halo tuan, selamat '+s;$('welcomeSub').textContent='Dexlite AI siap.';const w=$('welcome');w.classList.add('show');clearTimeout(w._t);w._t=setTimeout(()=>w.classList.remove('show'),2600);w.onclick=()=>w.classList.remove('show')}
+function openApp(){lockMode='face';pinReturnToApp=false;$('lock').classList.remove('pin-mode');$('pinPanel').classList.add('hidden');$('facePanel').classList.remove('hidden');$('pinOpenBtn').classList.remove('hidden');$('lock').classList.add('hidden');$('app').classList.remove('hidden');$('nav').classList.remove('hidden');render();layoutOrbit();renderOrbitBtn();const hr=new Date().getHours(),s=hr>=4&&hr<11?'pagi':hr>=11&&hr<15?'siang':hr>=15&&hr<19?'sore':'malam';$('welcomeTitle').innerHTML=('Halo tuan, selamat '+s).split(' ').map((word,i)=>'<span class="wWord" style="--wi:'+i+'">'+word+'</span>').join(' ');$('welcomeSub').textContent='Dexlite AI siap untukmu.';const w=$('welcome');clearTimeout(w._t);clearTimeout(w._leaveT);w.classList.remove('show','leaving');void w.offsetWidth;w.setAttribute('aria-hidden','false');w.classList.add('show');const leaveWelcome=()=>{if(!w.classList.contains('show'))return;clearTimeout(w._t);w.classList.add('leaving');w._leaveT=setTimeout(()=>{w.classList.remove('show','leaving');w.setAttribute('aria-hidden','true')},520)};w._t=setTimeout(leaveWelcome,3400);w.onclick=leaveWelcome}
 function lockNow(){sessionStorage.removeItem('wpr_open');location.reload()}
 
 function fanClone(k){const c=k.cloneNode(true);c.dataset.clone='1';c.setAttribute('aria-hidden','true');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));if(c.id)c.removeAttribute('id');c.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause&&v.pause()});c.querySelectorAll('button,a,input,select,textarea,[tabindex]').forEach(e=>e.setAttribute('tabindex','-1'));if(c.matches&&c.matches('button,a,[tabindex]'))c.setAttribute('tabindex','-1');return c}
@@ -1787,4 +2131,10 @@ function refreshThemeUI(){const dark=document.documentElement.dataset.theme==='d
 function toggleTheme(){const dark=document.documentElement.dataset.theme!=='dark';if(dark)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;try{localStorage.setItem('wpr_theme',dark?'dark':'light')}catch(e){}refreshThemeUI()}
 refreshThemeUI();
 layoutOrbit();renderOrbitBtn();setupLock();
-</script></body></html>
+</script><script>/* v44: riak air saat disentuh */
+document.addEventListener('pointerdown',function(e){try{var t=e.target.closest&&e.target.closest('.btn,.chips button,.tile');
+if(!t||t.closest('.lock'))return;var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,p=document.createElement('span');
+p.className='rip';p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+t.appendChild(p);setTimeout(function(){p.remove()},750)}catch(_){}},{passive:true});
+</script>
+</body></html>
