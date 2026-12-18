@@ -483,6 +483,16 @@ nav.open #orbitHint{opacity:1}
 nav [data-nav]{width:50px!important;height:48px!important;border-radius:16px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 2px!important}
 nav [data-nav] svg{width:19px;height:19px;flex:none}
 nav [data-nav] span{font-size:8.5px;font-weight:800;line-height:1.05;letter-spacing:0}
+
+/* ---------- animasi orbit halus tenang ---------- */
+nav::before{transition:opacity .55s ease!important}
+nav .ring{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)!important}
+#orbitBtn{transition:bottom .65s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease!important;will-change:bottom,transform}
+nav [data-nav]{transition:transform .65s cubic-bezier(.22,1,.36,1) var(--d,0ms),opacity .45s ease var(--d,0ms),background .3s ease,color .3s ease!important;will-change:transform,opacity}
+nav:not(.open) [data-nav]{transition-delay:0ms!important}
+nav.dragging [data-nav]{transition:none!important}
+#orbitHint{transition:opacity .55s ease .25s!important}
+@media (prefers-reduced-motion:reduce){nav::before,nav .ring,#orbitBtn,nav [data-nav],#orbitHint{transition:none!important}}
 </style></head><body>
 <div id="faceHidden" aria-hidden="true"><video id="faceVideo" autoplay playsinline muted></video></div><div id="faceToast" class="hidden" role="status"><span id="faceStatus"></span></div>
 <section id="lock" class="lock"><div class="lock-inner">
