@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f4f7"><title>Dexlite AI</title>
-<meta name="dexlite-version" content="dexlite-v53-nonton-gratis">
+<meta name="dexlite-version" content="dexlite-v54-nonton-game">
 <script>try{var _t=localStorage.getItem("wpr_theme");if(_t==="dark"||(!_t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/tiny_face_detector_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/tiny_face_detector_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_landmark_68_tiny_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_landmark_68_tiny_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-shard2"><script id="faceApiScript" async fetchpriority="high" src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script><script>if((location.protocol==="http:"||location.protocol==="https:")&&"serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1488,6 +1488,9 @@ html[data-theme="dark"] #welcomeTitle{color:#f5f5f7;background:none}
 #watchCards .body .btn{width:100%}
 #watchCards .watchMark{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;margin-bottom:16px;background:var(--wc);color:#fff;font-size:30px;font-weight:900;letter-spacing:-.04em;box-shadow:0 16px 34px color-mix(in srgb,var(--wc) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
 #watchCards .watchDesc{color:var(--muted);font-size:13.5px;line-height:1.45;text-align:center;margin:0 0 12px}
+#games .gameMark{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;margin-bottom:16px;background:var(--wc);color:#fff;font-size:28px;font-weight:900;letter-spacing:-.04em;box-shadow:0 16px 34px color-mix(in srgb,var(--wc) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
+#games .gameDesc{color:var(--muted);font-size:13.5px;line-height:1.45;text-align:center;margin:0 0 12px}
+#games .gameCard{cursor:pointer}
 #watchCards .watchFree{display:inline-block;margin:0 auto 12px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--wc) 16%,transparent);color:var(--wc);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){#watchCards .gameCard{transition:none}}
 
@@ -1787,7 +1790,7 @@ function initFan(el,count,opts){
   st.render();
 }
 function initFanCards(el,count){initFan(el,count)}
-function initAllFans(){[['watchCards',watchCount()],['musicCards',(D.music||[]).length],['studyCards',(D.study||[]).length],['games',(D.games||[]).length],['memoryCards',(D.memory||[]).length],['shopCards',(D.shop||[]).length],['ideaCards',(D.idea||[]).length],['projectCards',(D.project||[]).length],['productCards',(D.products||[]).length],['sellCards',(D.sell||[]).length],['cctvCards',(D.cctv||[]).length],['smartCards',(D.smart||[]).length],['notes',(D.notes||[]).length],['events',(D.events||[]).length],['gallery',D.goals.filter(g=>g.photo).length+(D.gallery||[]).length],['cyberNotes',(D.cyber||[]).length],['txHistory',(D.tx||[]).length],['runs',Math.min(8,(D.runs||[]).length)]].forEach(([id,n])=>initFanCards($(id),n));initGoalFan();initHomeGoalFan()}
+function initAllFans(){[['watchCards',watchCount()],['musicCards',(D.music||[]).length],['studyCards',(D.study||[]).length],['games',gameCount()],['memoryCards',(D.memory||[]).length],['shopCards',(D.shop||[]).length],['ideaCards',(D.idea||[]).length],['projectCards',(D.project||[]).length],['productCards',(D.products||[]).length],['sellCards',(D.sell||[]).length],['cctvCards',(D.cctv||[]).length],['smartCards',(D.smart||[]).length],['notes',(D.notes||[]).length],['events',(D.events||[]).length],['gallery',D.goals.filter(g=>g.photo).length+(D.gallery||[]).length],['cyberNotes',(D.cyber||[]).length],['txHistory',(D.tx||[]).length],['runs',Math.min(8,(D.runs||[]).length)]].forEach(([id,n])=>initFanCards($(id),n));initGoalFan();initHomeGoalFan()}
 function initHomeCards(){const el=$('homeCards');if(!el)return;const count=el._fanCount||el.children.length;const dots=$('homeDots');if(dots&&dots.children.length!==count)dots.innerHTML=Array.from({length:count},()=>'<i></i>').join('');initFan(el,count,{dots:dots,rot:7,drop:22})} let orbitRot=0,orbitDrag=null,orbitMoved=false,orbitSuppress=false,orbitVel=0,orbitRaf=0;
 const ORBIT_META={home:['Beranda','#111111'],save:['Nabung','#047857'],jog:['Sehat','#059669'],note:['Catatan','#b45309'],cal:['Kalender','#1d4ed8'],ai:['Asisten','#6d28d9'],focus:['Fokus','#4338ca'],sell:['Jualan','#c2410c'],game:['Game','#9333ea'],watch:['Nonton','#ec4899'],music:['Musik','#2563eb'],study:['Belajar','#65a30d'],memory:['Kenangan','#db2777'],shop:['Belanja','#ea580c'],idea:['Ide','#ca8a04'],project:['Proyek','#0e7490'],cashier:['Kasir','#16a34a'],gallery:['Galeri','#a16207'],backup:['Backup','#334155'],cctv:['CCTV','#57534e'],smart:['Rumah','#92400e'],cyber:['Siber','#15803d'],settings:['Atur','#525252'],reminder:['Ingat','#d97706']};
 function renderOrbitBtn(){const b=$('orbitBtn');if(!b)return;const open=$('nav').classList.contains('open');
@@ -2150,7 +2153,7 @@ else if(gameTab==='warna'){h='<p>Ingat urutan warna yang menyala, lalu pencet ur
 else{h='<p>Tangkap bintang yang muncul, 20 detik.</p><div id="starBox" style="position:relative;height:220px;background:#0b0b0b;border-radius:18px;overflow:hidden"></div><p id="starMsg" class="muted">Skor 0</p><button class="btn" onclick="startStar()">Main</button>'}
 el.innerHTML=h;if(gameTab==='warna')drawColors();if(gameTab==='angka'&&!guessNum)newGuess()}
 function doneDailyGame(){D.game=D.game||{};D.game.dailyDate=dayKey(new Date());save();renderGameHub()}
-function gameWheelNames(){return [...DAILY_GAMES,...D.games.map(g=>g.name)].slice(0,8)}
+function gameWheelNames(){return [...BUILTIN_GAMES.map(g=>g.name),...visibleCustomGames().map(x=>x.g.name)].slice(0,8)}
 function spinGameWheel(){const names=gameWheelNames();spinRoda('gameWheelDisc',names,'gameWheel','gameWheelBtn',idx=>{$('gameWheel').innerHTML='<b>Main ini: '+names[idx]+'</b>'})}
 function newGuess(){guessNum=1+Math.floor(Math.random()*100);guessTry=0;const m=$('guessMsg');if(m)m.textContent='Angka baru siap.'}
 function guess(){const v=+$('guessIn').value;guessTry++;$('guessMsg').textContent=v===guessNum?'Benar! '+guessTry+' tebakan.':(v<guessNum?'Terlalu kecil.':'Terlalu besar.')}
@@ -2161,8 +2164,29 @@ function tapColor(i){if(i===colorSeq[colorStep]){colorStep++;if(colorStep>=color
 function startStar(){starScore=0;const box=$('starBox');const place=()=>{box.innerHTML='<button style="position:absolute;left:'+(Math.random()*82)+'%;top:'+(Math.random()*78)+'%;font-size:34px;background:none;border:0;color:#fff" onclick="hitStar()">★</button>'};place();window._placeStar=place;clearInterval(starT);starT=setTimeout(()=>{box.innerHTML='';D.game=D.game||{};D.game.high=Math.max(D.game.high||0,starScore);save();$('starMsg').textContent='Selesai! Skor '+starScore},20000);$('starMsg').textContent='Skor 0'}
 function hitStar(){starScore++;$('starMsg').textContent='Skor '+starScore;window._placeStar()}
 
-function initGameCards(){initFanCards($('games'),(D.games||[]).length)}
-function renderGames(){$('games').innerHTML=D.games.map((g,i)=>`<div class="gameCard"><div class="cover">${g.cover?`<img src="${g.cover}">`:''}<b>${g.name}</b></div><div class="body"><div class="row"><button class="btn" onclick="open('${g.url}','_blank')">Main sekarang</button><button class="btn dark" onclick="D.games[${i}].fav=!D.games[${i}].fav;save();render()">${g.fav?'★ Favorit':'☆ Favorit'}</button></div><button class="btn dark" onclick="D.games.splice(${i},1);save();render()">Hapus</button></div></div>`).join('')||'<div class="card muted">Belum ada game tambahan. Tambah game sendiri di bawah, card besarnya muncul di sini.</div>'}
+/* v54: game bawaan dari screenshot Ruru, dibuka langsung ke aplikasinya
+   lewat intent launcher Android; fallback halaman Google Play resmi. */
+const BUILTIN_GAMES=[
+{name:'Arrow Puzzle',desc:'Puzzle panah santai',pkg:'com.easybrain.arrow.puzzle.game',mark:'➤',color:'#f59e0b'},
+{name:'Block Blast',desc:'Susun blok, pecahkan baris',pkg:'com.block.juggle',mark:'▦',color:'#7c3aed'},
+{name:'Calm Arcade',desc:'Mini game offline menenangkan',pkg:'com.impulse.calmarcade',mark:'◐',color:'#0ea5a4'},
+{name:'Hay Day',desc:'Bertani dan beternak',pkg:'com.supercell.hayday',mark:'☀',color:'#65a30d'},
+{name:'Hot Games',desc:'Banyak game instan',pkg:'com.fingergames.hotgames',mark:'🔥',color:'#dc2626'},
+{name:'Ludo King',desc:'Ludo bareng teman',pkg:'com.ludo.king',mark:'⚄',color:'#2563eb'},
+{name:'Pinjoy',desc:'Main game dan kumpulkan hadiah',pkg:'com.pinjoy.game.app',mark:'P',color:'#eab308'},
+{name:'PPSSPP',desc:'Emulator PSP',pkg:'org.ppsspp.ppsspp',mark:'PSP',color:'#334155'},
+{name:'Roblox',desc:'Main dan buat dunia sendiri',pkg:'com.roblox.client',mark:'⬛',color:'#111111'},
+{name:'Sand Crush',desc:'Puzzle blok pasir',pkg:'com.wonderful.sandcrush',mark:'≋',color:'#d97706'}
+];
+function visibleCustomGames(){const built=new Set(BUILTIN_GAMES.map(g=>watchKey(g.name)));return (D.games||[]).map((g,i)=>({g,i})).filter(x=>!built.has(watchKey(x.g&&x.g.name)))}
+function gameCount(){return BUILTIN_GAMES.length+visibleCustomGames().length}
+function openBuiltinGame(i){const g=BUILTIN_GAMES[i];if(!g)return;const play='https://play.google.com/store/apps/details?id='+g.pkg;
+if(/Android/i.test(navigator.userAgent))location.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;category=android.intent.category.BROWSABLE;category=android.intent.category.DEFAULT;package='+g.pkg+';S.browser_fallback_url='+encodeURIComponent(play)+';end';
+else open(play,'_blank')}
+function initGameCards(){initFanCards($('games'),gameCount())}
+function renderGames(){const builtins=BUILTIN_GAMES.map((g,i)=>`<div class="gameCard" role="button" tabindex="0" aria-label="Main ${escG(g.name)}" onclick="openBuiltinGame(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBuiltinGame(${i})}" style="--wc:${g.color}"><div class="cover"><span class="gameMark" aria-hidden="true">${escG(g.mark)}</span><b>${escG(g.name)}</b></div><div class="body"><p class="gameDesc">${escG(g.desc)}</p><button class="btn" onclick="event.stopPropagation();openBuiltinGame(${i})">Main sekarang</button></div></div>`).join('');
+const custom=visibleCustomGames().map(({g,i})=>`<div class="gameCard"><div class="cover">${g.cover?`<img src="${escG(g.cover)}" alt="">`:''}<b>${escG(g.name)}</b></div><div class="body"><div class="row"><button class="btn" onclick="open('${escG(g.url)}','_blank')">Main sekarang</button><button class="btn dark" onclick="D.games[${i}].fav=!D.games[${i}].fav;save();render()">${g.fav?'★ Favorit':'☆ Favorit'}</button></div><button class="btn dark" onclick="D.games.splice(${i},1);save();render()">Hapus</button></div></div>`).join('');
+$('games').innerHTML=builtins+custom}
 let miniT,box={x:200,y:100},score=0;function startMini(){score=0;box={x:Math.random()*450,y:Math.random()*230};drawMini();clearInterval(miniT);miniT=setInterval(()=>{box={x:Math.random()*450,y:Math.random()*230};drawMini()},1100)}
 function drawMini(){const c=$('mini'),x=c.getContext('2d');x.fillStyle='#0b0b0b';x.fillRect(0,0,520,300);x.fillStyle='#fff';x.fillRect(box.x,box.y,54,54);$('score').textContent='Skor '+score}
 $('mini').onclick=e=>{const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)*520/r.width,y=(e.clientY-r.top)*300/r.height;if(x>box.x&&x<box.x+54&&y>box.y&&y<box.y+54){score++;box={x:Math.random()*450,y:Math.random()*230};drawMini()}};

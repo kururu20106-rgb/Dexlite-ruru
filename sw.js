@@ -1,4 +1,4 @@
-const C = 'dexlite-v53-nonton-gratis';
+const C = 'dexlite-v54-nonton-game';
 /* Cache pengenal wajah: nama tetap, TIDAK dihapus saat versi aplikasi naik,
    supaya script + model wajah tidak perlu diunduh ulang tiap update. */
 const FACE_CACHE = 'dexlite-face-v1';
