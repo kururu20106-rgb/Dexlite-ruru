@@ -1,1 +1,1 @@
-{"name": "Dexlite Ruru", "short_name": "Dexlite Ruru", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#000000", "theme_color": "#000000", "icons": [{"src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any"}]}
+{"name": "Dexlite AI", "short_name": "Dexlite AI", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#000000", "theme_color": "#000000", "icons": [{"src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any"}]}
