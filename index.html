@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f4f7"><title>Dexlite AI</title>
-<meta name="dexlite-version" content="dexlite-v48-nonton-intent">
+<meta name="dexlite-version" content="dexlite-v50-sambutan-hitam-putih">
 <script>try{var _t=localStorage.getItem("wpr_theme");if(_t==="dark"||(!_t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/tiny_face_detector_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/tiny_face_detector_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_landmark_68_tiny_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_landmark_68_tiny_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-weights_manifest.json"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-shard1"><link rel="preload" as="fetch" crossorigin fetchpriority="high" href="https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights/face_recognition_model-shard2"><script id="faceApiScript" async fetchpriority="high" src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script><script>if((location.protocol==="http:"||location.protocol==="https:")&&"serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1493,6 +1493,40 @@ box-shadow:0 16px 34px color-mix(in srgb,var(--wa) 42%,transparent),inset 0 1px 
 #watchCards .cover .watchSub{font-size:13px;color:rgba(255,255,255,.66);text-align:center;line-height:1.45}
 #watchCards .body .btn{width:100%}
 @media (prefers-reduced-motion:reduce){#watchCards .gameCard{transition:none}}
+
+/* ---- v50 Penyambutan hitam-putih saja: tanpa warna nabrak ---- */
+#welcome{background:
+ radial-gradient(90% 55% at 50% 112%,rgba(16,16,20,.16),transparent 62%),
+ radial-gradient(70% 45% at 85% -5%,rgba(255,255,255,.9),transparent 60%),
+ linear-gradient(168deg,#ffffff,#f1f1f4 42%,#dedee5 74%,#c9c9d4)}
+html[data-theme="dark"] #welcome{background:
+ radial-gradient(90% 55% at 50% 112%,rgba(255,255,255,.14),transparent 62%),
+ radial-gradient(70% 45% at 85% -5%,rgba(255,255,255,.10),transparent 60%),
+ linear-gradient(168deg,#17171d,#101014 55%,#08080b)}
+#welcome::before{background:radial-gradient(closest-side,rgba(16,16,20,.28),transparent)}
+#welcome::after{background:radial-gradient(closest-side,rgba(255,255,255,.85),transparent)}
+html[data-theme="dark"] #welcome::before{background:radial-gradient(closest-side,rgba(255,255,255,.20),transparent)}
+html[data-theme="dark"] #welcome::after{background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent)}
+.welcome-aurora{background:conic-gradient(from 20deg,transparent 0 12%,rgba(16,16,20,.30) 20%,transparent 32% 48%,rgba(255,255,255,.85) 58%,transparent 70% 86%,rgba(120,120,130,.35) 94%,transparent)}
+html[data-theme="dark"] .welcome-aurora{background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.32) 20%,transparent 32% 48%,rgba(255,255,255,.14) 58%,transparent 70% 86%,rgba(180,180,190,.28) 94%,transparent)}
+.welcome-ring::before,.welcome-ring::after{border-color:rgba(16,16,20,.55);box-shadow:0 0 30px rgba(16,16,20,.14),inset 0 0 24px rgba(255,255,255,.55)}
+html[data-theme="dark"] .welcome-ring::before,html[data-theme="dark"] .welcome-ring::after{border-color:rgba(255,255,255,.75);box-shadow:0 0 30px rgba(255,255,255,.16),inset 0 0 24px rgba(255,255,255,.18)}
+.welcome-orbit i{background:#fff;border:1.5px solid rgba(16,16,20,.65);box-shadow:0 2px 10px rgba(16,16,20,.22)}
+.welcome-orbit i:nth-child(1),.welcome-orbit i:nth-child(3),.welcome-orbit i:nth-child(5){background:#101014;border-color:#101014}
+.welcome-orbit i:nth-child(2),.welcome-orbit i:nth-child(4),.welcome-orbit i:nth-child(6){background:#ffffff}
+html[data-theme="dark"] .welcome-orbit i{border-color:rgba(255,255,255,.8)}
+html[data-theme="dark"] .welcome-orbit i:nth-child(1),html[data-theme="dark"] .welcome-orbit i:nth-child(3),html[data-theme="dark"] .welcome-orbit i:nth-child(5){background:#ffffff;border-color:#ffffff}
+html[data-theme="dark"] .welcome-orbit i:nth-child(2),html[data-theme="dark"] .welcome-orbit i:nth-child(4),html[data-theme="dark"] .welcome-orbit i:nth-child(6){background:#101014}
+.welcome-particles i{background:rgba(16,16,20,.55)}
+.welcome-particles i:nth-child(even){background:rgba(255,255,255,.95)}
+html[data-theme="dark"] .welcome-particles i{background:rgba(255,255,255,.85)}
+html[data-theme="dark"] .welcome-particles i:nth-child(even){background:rgba(160,160,170,.8)}
+.welcome-badge::before{background:#ffffff}
+html[data-theme="dark"] .welcome-badge{background:rgba(255,255,255,.92);color:#101014}
+html[data-theme="dark"] .welcome-badge::before{background:#101014}
+.welcome-line i{background:linear-gradient(90deg,#101014,#8a8a94,#ffffff)}
+html[data-theme="dark"] .welcome-line{background:rgba(255,255,255,.16)}
+html[data-theme="dark"] .welcome-line i{background:linear-gradient(90deg,#ffffff,#9a9aa4,#101014)}
 </style></head><body data-room="home">
 <div id="faceHidden" aria-hidden="true"><video id="faceVideo" autoplay playsinline muted></video></div><div id="faceToast" class="hidden" role="status"><span id="faceStatus"></span></div>
 <section id="lock" class="lock"><div class="lock-inner">
@@ -1861,9 +1895,9 @@ function exportData(){const blob=new Blob([JSON.stringify(D,null,2)],{type:'appl
 async function importData(){const f=$('backupFile').files[0];if(!f)return alert('Pilih file cadangan dulu');try{D=JSON.parse(await f.text());save();render();alert('Data berhasil dipulihkan')}catch(e){alert('File cadangan tidak terbaca')}}
 
 function ytThumb(u){const m=String(u||'').match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':''}
-/* v48: aplikasi nonton bawaan Ruru — selalu tampil, ketuk card langsung buka aplikasi.
-   Android: intent VIEW/BROWSABLE ke host https resmi yang di-claim aplikasi + package,
-   fallback-nya web resmi (bukan Play Store) kalau aplikasi tidak menangkap.
+/* v49: aplikasi nonton bawaan Ruru — selalu tampil, ketuk card langsung buka aplikasi.
+   Android: intent MAIN/LAUNCHER per package (membuka aplikasinya seperti dari layar utama),
+   fallback-nya web resmi (bukan Play Store) kalau aplikasi tidak terpasang/tidak menangkap.
    Bukan Android: buka web resminya. */
 const WATCH_APPS=[
 {key:'animein',name:'AnimeIn',sub:'Anime sub Indo',color:'#7c3aed',pkg:'okeko.animein.stream',host:'animein.okeko.fun',web:'https://animein.okeko.fun/',icon:'<path d="M12 3l1.8 4.7L18.5 9l-4.7 1.3L12 15l-1.8-4.7L5.5 9l4.7-1.3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/>'},
@@ -1874,7 +1908,7 @@ const WATCH_APPS=[
 function watchNorm(n){return String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
 function watchCustom(){const built=new Set(WATCH_APPS.map(a=>watchNorm(a.name)));return (D.watch||[]).map((w,i)=>({w:w,i:i})).filter(x=>!built.has(watchNorm(x.w&&x.w.name)))}
 function watchCount(){return WATCH_APPS.length+watchCustom().length}
-function openWatchApp(key){const a=WATCH_APPS.find(x=>x.key===key);if(!a)return;if(/Android/i.test(navigator.userAgent))location.href='intent://'+a.host+'/#Intent;scheme=https;package='+a.pkg+';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;category=android.intent.category.DEFAULT;S.browser_fallback_url='+encodeURIComponent(a.web)+';end';else open(a.web,'_blank')}
+function openWatchApp(key){const a=WATCH_APPS.find(x=>x.key===key);if(!a)return;if(/Android/i.test(navigator.userAgent)){const l=document.createElement('a');l.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+a.pkg+';S.browser_fallback_url='+encodeURIComponent(a.web)+';end';document.body.appendChild(l);l.click();l.remove()}else open(a.web,'_blank')}
 function openWatchCustom(i){const w=(D.watch||[])[i];if(w&&w.url)open(w.url,'_blank')}
 function renderWatch(){const el=$('watchCards');if(!el)return;D.watch=D.watch||[];
 const built=WATCH_APPS.map(a=>`<div class="gameCard watchApp" style="--wa:${a.color}" role="button" tabindex="0" aria-label="Buka aplikasi ${a.name}" onclick="openWatchApp('${a.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWatchApp('${a.key}')}"><div class="cover watchCover"><span class="watchIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a.icon}</svg></span><b>${a.name}</b><span class="watchSub">${a.sub}</span></div><div class="body"><button class="btn" onclick="event.stopPropagation();openWatchApp('${a.key}')">Buka aplikasi</button></div></div>`).join('');
@@ -2007,7 +2041,7 @@ function initHomeGoalFan(){const el=$('homeGoals');if(!el)return;const count=(D.
 function quickAmt(btn,amt){const card=btn.closest('.goalCard');const input=card?card.querySelector('input[type=number]'):null;if(input){input.value=amt;input.focus()}}
 const SAVE_APPS={DANA:{pkg:'id.dana',store:'https://play.google.com/store/apps/details?id=id.dana'},GoPay:{pkg:'com.gojek.gopay',store:'https://play.google.com/store/apps/details?id=com.gojek.gopay'},SeaBank:{pkg:'id.co.bankbkemobile.digitalbank',store:'https://play.google.com/store/apps/details?id=id.co.bankbkemobile.digitalbank'},OVO:{pkg:'ovo.id',store:'https://play.google.com/store/apps/details?id=ovo.id'}};
 async function copyNominal(amt){try{await navigator.clipboard.writeText(String(amt));return true}catch(e){try{const t=document.createElement('textarea');t.value=String(amt);t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();return true}catch(e2){return false}}}
-async function depositApp(btn,id,app){const g=D.goals.find(x=>x.id===id);if(!g)return;const card=btn&&btn.closest?btn.closest('.goalCard'):null;const input=card?card.querySelector('input[type=number]'):null;const amt=input?+input.value:0;if(!amt||amt<=0)return alert('Isi nominal dulu, baru pilih aplikasinya');await copyNominal(amt);g.app=app;D.pendingDeposit={goalId:id,amt:amt,app:app,ts:Date.now()};save();renderPendingDep();const info=SAVE_APPS[app];if(info){if(/Android/i.test(navigator.userAgent))location.href='intent://#Intent;package='+info.pkg+';S.browser_fallback_url='+encodeURIComponent(info.store)+';end';else open(info.store,'_blank')}else{const box=$('pendingDep');if(box)box.scrollIntoView({behavior:'smooth',block:'center'})}}
+async function depositApp(btn,id,app){const g=D.goals.find(x=>x.id===id);if(!g)return;const card=btn&&btn.closest?btn.closest('.goalCard'):null;const input=card?card.querySelector('input[type=number]'):null;const amt=input?+input.value:0;if(!amt||amt<=0)return alert('Isi nominal dulu, baru pilih aplikasinya');await copyNominal(amt);g.app=app;D.pendingDeposit={goalId:id,amt:amt,app:app,ts:Date.now()};save();renderPendingDep();const info=SAVE_APPS[app];if(info){if(/Android/i.test(navigator.userAgent))location.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+info.pkg+';S.browser_fallback_url='+encodeURIComponent(info.store)+';end';else open(info.store,'_blank')}else{const box=$('pendingDep');if(box)box.scrollIntoView({behavior:'smooth',block:'center'})}}
 function deposit(btn,id){const g=D.goals.find(x=>x.id===id);return depositApp(btn,id,g?g.app:'Lainnya')}
 function renderPendingDep(){const box=$('pendingDep');if(!box)return;const p=D.pendingDeposit;if(!p){box.innerHTML='';return}const g=D.goals.find(x=>x.id===p.goalId);box.innerHTML='<div class="pendingCard"><b>Sudah nabung '+rp(p.amt)+' di '+escG(p.app)+(g?' buat '+escG(g.name):'')+'?</b><span>Nominalnya tadi sudah disalin. Kalau sudah transfer atau top up di aplikasinya, pencet Sudah nabung biar setoranmu tercatat dan pikselnya terbuka.</span><div class="row"><button class="btn main" onclick="confirmDeposit()">Sudah nabung</button><button class="btn" onclick="cancelDeposit()">Belum</button></div></div>'}
 function confirmDeposit(){const p=D.pendingDeposit;if(!p)return;const g=D.goals.find(x=>x.id===p.goalId);if(g)g.saved+=p.amt;D.pendingDeposit=null;save();render()}
@@ -2083,7 +2117,7 @@ function trainingPlan(){const l=D.profile.level||'Pemula';const plans={Pemula:['
 function renderTraining(){const today=new Date().toISOString().slice(0,10);D.trainingDone=D.trainingDone||{};const done=D.trainingDone[today]||[];$('trainInfo').textContent='Level '+(D.profile.level||'Pemula')+' - centang yang sudah selesai hari ini.';$('training').innerHTML=trainingPlan().map((t,i)=>'<label style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)"><input type="checkbox" style="width:22px;height:22px;flex:none" '+(done.includes(i)?'checked':'')+' onchange="toggleTraining('+i+',this.checked)"><span style="'+(done.includes(i)?'text-decoration:line-through;opacity:.6':'')+'">'+t+'</span></label>').join('')}
 function toggleTraining(i,on){const today=new Date().toISOString().slice(0,10);D.trainingDone=D.trainingDone||{};let done=D.trainingDone[today]||[];done=on?[...new Set([...done,i])]:done.filter(x=>x!==i);D.trainingDone[today]=done;save();renderTraining()}
 function saveProfile(){const a=+$('age').value,w=+$('weight').value,h=+$('height').value,act=$('activity').value;if(!a||!w||!h)return alert('Isi umur, BB, TB dulu');let level='Pemula',plan='jalan cepat 10 menit + jogging ringan 1 menit bergantian, 3x seminggu';if(act==='aktif'){level='Aktif';plan='jogging 25–35 menit, 4x seminggu'}else if(act==='kadang'){level='Menengah';plan='jogging 15–25 menit, 3x seminggu'}D.profile={a,w,h,act,level,plan};save();render()}
-function openAuvalys(){if(/Android/i.test(navigator.userAgent))location.href='intent://#Intent;package=com.auvalys.music;scheme=auvalys;S.browser_fallback_url=https%3A%2F%2Fauvalys.id%2F;end';else open('https://auvalys.id/','_blank')}
+function openAuvalys(){if(/Android/i.test(navigator.userAgent))location.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.auvalys.music;S.browser_fallback_url=https%3A%2F%2Fauvalys.id%2F;end';else open('https://auvalys.id/','_blank')}
 let watch=null,points=[],startT=0,dist=0;function hav(a,b){const R=6371000,d=x=>x*Math.PI/180,la=d(b.lat-a.lat),lo=d(b.lng-a.lng),s=Math.sin(la/2)**2+Math.cos(d(a.lat))*Math.cos(d(b.lat))*Math.sin(lo/2)**2;return 2*R*Math.asin(Math.sqrt(s))}
 function drawRoute(pts,upto){const c=$('map'),x=c.getContext('2d');x.fillStyle='#0b0b0b';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#333';for(let i=0;i<c.width;i+=52){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke()}for(let i=0;i<c.height;i+=52){x.beginPath();x.moveTo(0,i);x.lineTo(c.width,i);x.stroke()}if(!pts||pts.length<2){x.fillStyle='#aaa';x.font='18px system-ui';x.fillText('Rute akan tergambar di sini',24,42);return}const n=upto||pts.length,la=pts.map(p=>p.lat),lo=pts.map(p=>p.lng),a=Math.min(...la),b=Math.max(...la),d=Math.min(...lo),e=Math.max(...lo),px=p=>[30+(p.lng-d)/((e-d)||1e-9)*460,310-(p.lat-a)/((b-a)||1e-9)*280];x.strokeStyle='#fff';x.lineWidth=6;x.lineJoin='round';x.beginPath();pts.slice(0,n).forEach((p,i)=>{const[q,r]=px(p);i?x.lineTo(q,r):x.moveTo(q,r)});x.stroke();const[q,r]=px(pts[n-1]);x.fillStyle='#fff';x.beginPath();x.arc(q,r,10,0,7);x.fill()}
 function startJog(){points=[];dist=0;startT=Date.now();if(!navigator.geolocation)return alert('GPS tidak tersedia');watch=navigator.geolocation.watchPosition(p=>{const pt={lat:p.coords.latitude,lng:p.coords.longitude};if(points.length)dist+=hav(points[points.length-1],pt);points.push(pt);drawRoute(points);$('jogStat').textContent='Jarak '+(dist/1000).toFixed(2)+' km • '+Math.round((Date.now()-startT)/1000)+' detik'},()=>alert('Izin lokasi ditolak, rute tidak tergambar'),{enableHighAccuracy:true})}
