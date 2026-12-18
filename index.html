@@ -706,7 +706,8 @@ section[data-page="save"] .card{border-radius:34px}
 /* Game & Nonton: horizontal besar modern / sinema lebar */
 #games .gameCard{flex:0 0 84%!important}
 #watchCards .gameCard{flex:0 0 88%!important}
-#watchCards .cover{height:190px!important}
+#watchCards .cover{height:190px!important;background:#fff!important}
+#watchCards .cover img{object-fit:contain!important;padding:18px;box-sizing:border-box}
 /* Musik: album sempit membulat */
 #musicCards .gameCard{flex:0 0 62%!important;border-radius:48px!important}
 #musicCards .cover{height:180px!important;border-radius:48px 48px 0 0}
@@ -810,7 +811,6 @@ section[data-page="focus"] .card{max-width:340px;margin-left:auto;margin-right:a
 <section data-page="ai" class="hidden"><h1>Asisten 0</h1><p class="muted">Versi GitHub ini asisten lokal dari data di HP-mu, bukan Muse yang terhubung langsung. Tanya: tabungan, kesehatan, pengingat, game.</p><div class="card chat" id="chat"><div class="msg ai">Halo Ruru, mau tanya apa?</div></div><input id="ask" placeholder="Tulis pertanyaan"><button class="btn" onclick="askAI()">Kirim</button></section>
 <section data-page="settings" class="hidden"><h1>Pengaturan</h1><p class="muted">Kunci wajah, sandi, install, dan pengingat MP3 ada di sini.</p>
 <div class="card"><h2>Pengingat nabung</h2><label>Jam pengingat</label><input id="remTime" type="time"><label>Bunyi MP3 sendiri (maks 3 MB)</label><input id="remMp3" type="file" accept="audio/*"><label><input id="remOn" type="checkbox" style="width:auto"> Aktifkan pengingat saat website terbuka</label><button class="btn" onclick="saveReminder()">Simpan pengingat</button><button class="btn dark" onclick="testSound()">Tes bunyi</button><p class="small muted" id="remInfo"></p></div>
-<div class="card"><h2>Pasang di HP</h2><p class="muted">Di Chrome, pencet tombol ini atau menu titik tiga → Install aplikasi / Tambahkan ke Layar Utama.</p><button class="btn" id="installBtn">Install aplikasi</button></div>
 <div class="card"><h2>Ganti PIN</h2><input id="oldPw" type="password" placeholder="PIN lama / sandi lama"><input id="newPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN baru 4-6 angka"><button class="btn" onclick="changePw()">Ganti PIN</button><button class="btn dark" onclick="lockNow()">Kunci sekarang</button><p class="small muted" id="pwInfo"></p></div>
 <div class="card"><h2>Kunci wajah</h2><p class="muted">Daftarkan wajahmu sekali di HP ini, berikutnya bisa buka pakai kamera, PIN tetap cadangan. Foto wajah tidak disimpan dan tidak dikirim ke server; yang disimpan hanya pola angka wajah di browser HP ini. Ini kemudahan buka kunci, bukan keamanan server, jadi sandi cadangan tetap dipakai kalau wajah gagal dikenali.</p><button class="btn" onclick="registerFace()">Daftarkan wajahku</button><button class="btn dark" onclick="deleteFace()">Hapus kunci wajah</button><p class="small muted" id="faceInfo"></p></div>
 </section>
