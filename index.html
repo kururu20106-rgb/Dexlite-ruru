@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ededed"><title>Dexlite AI</title>
-<meta name="dexlite-version" content="dexlite-v36-mode-malam">
+<meta name="theme-color" content="#f4f4f7"><title>Dexlite AI</title>
+<meta name="dexlite-version" content="dexlite-v37-liquid-glass-rombak">
 <script>try{var _t=localStorage.getItem("wpr_theme");if(_t==="dark"||(!_t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -639,6 +639,351 @@ html[data-theme="dark"] .bar{background:rgba(255,255,255,.14)}
 .themeSwitch i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(17,17,17,.25);transition:transform .35s var(--ease);display:grid;place-items:center;font-style:normal;font-size:15px}
 html[data-theme="dark"] .themeSwitch{background:#f4f4f5}
 html[data-theme="dark"] .themeSwitch i{transform:translateX(28px);background:#17171a}
+
+/* ============================================================
+   v37 ROMBAK TOTAL — LIQUID GLASS MODERN
+   Penataan baru: aurora mesh bunglon, header pill melayang,
+   hero ringkas, chip kaca, fan busur fokus, judul ruang besar.
+   Blur kaca asli hanya elemen tetap; card bergerak kaca palsu
+   (gradien + specular) supaya geser tetap halus antiglitch.
+   ============================================================ */
+:root{
+--ink:#101014;--mut:#5c5c64;--line:rgba(16,16,20,.08);
+--glass:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,255,255,.52) 55%,rgba(255,255,255,.64));
+--glass-brd:1px solid rgba(255,255,255,.78);
+--glass-sh:0 14px 34px rgba(16,16,20,.09),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -16px 28px rgba(16,16,20,.035);
+--ease:cubic-bezier(.22,.61,.36,1);
+}
+body{letter-spacing:-.012em}
+body::before{background:
+radial-gradient(90% 46% at 12% -6%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 62%),
+radial-gradient(80% 42% at 96% 12%,rgba(148,163,184,.30),transparent 60%),
+radial-gradient(120% 52% at 50% 116%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 60%),
+linear-gradient(172deg,#fdfdfe 0%,#f1f1f5 42%,#e2e2e9 76%,#d3d3dc 100%);
+transition:background .6s ease}
+body::after{opacity:.5;background-image:
+radial-gradient(70% 34% at 88% 96%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 65%),
+radial-gradient(rgba(16,16,20,.09) 1px,transparent 1.4px);
+background-size:auto,26px 26px;
+-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 420px);mask-image:linear-gradient(180deg,#000 0,transparent 420px)}
+#glow{top:-230px;width:640px;height:440px;opacity:.15}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:680px;padding:calc(14px + env(safe-area-inset-top)) 18px calc(152px + env(safe-area-inset-bottom))}
+p{line-height:1.62}
+h2{font-size:20px;margin:0 0 12px}
+.eyebrow{font-size:11.5px;letter-spacing:.18em}
+.big{font-size:22px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}
+
+/* transisi antar ruang: fade + slide halus saja */
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+section[data-page]:not(.hidden){animation:pageIn .38s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section[data-page]:not(.hidden)>.card{animation:cardIn .42s var(--ease) both}
+
+/* ---------- header pill melayang + hero Beranda ---------- */
+header{display:none}
+body[data-room="home"] header{display:contents}
+.topPill{position:sticky;top:calc(10px + env(safe-area-inset-top));z-index:40;
+display:flex;align-items:center;gap:11px;padding:8px 16px 8px 8px;margin:0 0 8px;border-radius:999px;
+background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.46));
+border:1px solid rgba(255,255,255,.82);
+box-shadow:0 14px 34px rgba(16,16,20,.12),inset 0 1px 0 rgba(255,255,255,.95);
+backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.topPillLogo{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.9);
+box-shadow:0 4px 12px rgba(16,16,20,.18)}
+.topPillText{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.18}
+.topPillText b{font-size:15.5px;font-weight:850;letter-spacing:-.02em}
+.topPillText span{font-size:12px;font-weight:650;color:var(--mut)}
+.topPillClock{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+padding:7px 13px;border-radius:999px;background:rgba(16,16,20,.06);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.heroRow{display:flex;align-items:flex-start;gap:16px;margin:24px 2px 4px}
+.heroText{flex:1;min-width:0}
+#date{margin:0 0 12px;font-size:11.5px;font-weight:850;letter-spacing:.19em;text-transform:uppercase;color:var(--mut)}
+#date::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);
+margin-right:8px;vertical-align:1px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+#greeting{font-size:clamp(40px,11.5vw,52px);line-height:1.03;font-weight:850;letter-spacing:-.04em;margin:0 0 12px}
+.heroText .muted,header .muted{margin:0;font-size:15px;line-height:1.62;max-width:33ch;color:var(--mut)}
+.avatar{width:72px;height:72px;margin-top:6px;border-radius:50%;border:2px solid rgba(255,255,255,.92);
+box-shadow:0 0 0 6px rgba(255,255,255,.38),0 16px 34px rgba(16,16,20,.20),inset 0 1px 0 rgba(255,255,255,.9)}
+
+/* chip ringkasan kaca */
+.homeChips{gap:10px;margin:24px 0 2px}
+.homeChips span{padding:14px 16px;border-radius:22px;font-size:12.5px;line-height:1.4;color:var(--mut);
+background:linear-gradient(155deg,rgba(255,255,255,.80),rgba(255,255,255,.50));
+border:1px solid rgba(255,255,255,.80);
+box-shadow:0 10px 26px rgba(16,16,20,.07),inset 0 1px 0 rgba(255,255,255,.95)}
+.homeChips b{font-size:13px;font-weight:800}
+
+/* ---------- card kaca palsu + specular (tanpa backdrop-filter) ---------- */
+.card{padding:22px;margin:0 0 16px;
+background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 55%),var(--glass);
+box-shadow:var(--glass-sh),inset 0 0 0 1px color-mix(in srgb,var(--accent) 7%,transparent)}
+.card::before,.tile::before,.goalCard::before,.gameCard::before{content:"";position:absolute;inset:0;
+border-radius:inherit;pointer-events:none;z-index:1;
+background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 26%)}
+.gameCard{position:relative}
+section[data-page]>h1{font-size:37px;font-weight:850;letter-spacing:-.035em;margin:20px 2px 20px}
+section[data-page]>h1::before{width:54px;height:6px;margin-bottom:16px;
+background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 45%,#fff));
+box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 38%,transparent)}
+section[data-page]>p.muted{margin:-10px 2px 22px;font-size:15px}
+.roomHead{position:relative;overflow:hidden;border-radius:36px;padding:28px 24px;margin:18px 0 20px;
+background:radial-gradient(110% 120% at 100% 0%,color-mix(in srgb,var(--accent) 42%,transparent),transparent 58%),
+linear-gradient(158deg,#232329,#0a0a0d 72%);
+border:1px solid rgba(255,255,255,.16);
+box-shadow:0 22px 44px rgba(10,10,13,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+.roomHead::before{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 38%)}
+.roomHead .eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;margin:0 0 14px;
+background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+color:color-mix(in srgb,var(--accent) 45%,#fff)}
+.roomHead h1{font-size:31px;font-weight:850;letter-spacing:-.03em}
+.roomHead p{margin:11px 0 0;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.66)}
+
+/* ---------- tombol & input ---------- */
+.btn{padding:16px 20px;font-size:15.5px;font-weight:850;
+background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 86%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 82%,#000));
+box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.38);
+transition:transform .18s var(--ease),opacity .18s ease}
+.btn:active{transform:scale(.98);opacity:.92}
+.btn.dark{background:linear-gradient(155deg,rgba(255,255,255,.86),rgba(255,255,255,.58));color:var(--ink);
+border:1px solid rgba(255,255,255,.85);
+box-shadow:0 10px 24px rgba(16,16,20,.09),inset 0 1px 0 rgba(255,255,255,.95)}
+.btn.dark:active{transform:scale(.98);opacity:.92}
+label{font-size:12.5px;font-weight:800;letter-spacing:.04em;margin:14px 0 7px}
+input,select,textarea{padding:15px 17px;border-radius:18px;margin:0 0 13px;
+background:rgba(255,255,255,.60);border:1px solid rgba(255,255,255,.85);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -10px 18px rgba(16,16,20,.03),0 8px 20px rgba(16,16,20,.05);
+transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.88);border-color:color-mix(in srgb,var(--accent) 55%,#fff);
+box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 17%,transparent),inset 0 1px 0 #fff}
+.badge{padding:10px 15px;background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(255,255,255,.55));
+border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(16,16,20,.07),inset 0 1px 0 #fff}
+.chips{gap:9px;margin:0 0 18px}
+.chips button{padding:11px 17px;background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(255,255,255,.55));
+border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(16,16,20,.07),inset 0 1px 0 #fff;
+transition:transform .18s var(--ease),opacity .18s ease}
+.chips button:active{transform:scale(.97);opacity:.9}
+.chips button.on{background:linear-gradient(180deg,#2b2b31,#101014);color:#fff;border-color:#101014;
+box-shadow:0 10px 22px rgba(16,16,20,.26),inset 0 1px 0 rgba(255,255,255,.30)}
+.bar{height:8px;background:rgba(16,16,20,.09);box-shadow:inset 0 1px 3px rgba(16,16,20,.12)}
+.bar>i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#fff))}
+
+/* ---------- fan Beranda: tile kaca aksen ruang ---------- */
+.tile{height:238px;border-radius:36px;padding:22px;overflow:hidden}
+.tile.t0{color:var(--ink);border:1px solid rgba(255,255,255,.82);
+background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--a) 16%,transparent),transparent 56%),
+linear-gradient(158deg,rgba(255,255,255,.88),rgba(255,255,255,.54));
+box-shadow:0 16px 36px rgba(16,16,20,.10),inset 0 1px 0 rgba(255,255,255,.95)}
+.tile.t1{color:var(--ink);border:1px solid rgba(255,255,255,.75);
+background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--a) 20%,transparent),transparent 58%),
+linear-gradient(158deg,#ececf1,#d6d6df);
+box-shadow:0 16px 36px rgba(16,16,20,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+.tile.t2{color:#fff;border:1px solid rgba(255,255,255,.20);
+background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--a) 38%,transparent),transparent 58%),
+linear-gradient(158deg,#2a2a31,#0a0a0d);
+box-shadow:0 18px 38px rgba(10,10,13,.30),inset 0 1px 0 rgba(255,255,255,.24)}
+.tile .ic{width:58px;height:58px;border-radius:20px;
+background:linear-gradient(155deg,color-mix(in srgb,var(--a) 20%,#fff),color-mix(in srgb,var(--a) 10%,rgba(255,255,255,.7)));
+border:1px solid rgba(255,255,255,.85);color:var(--a);
+box-shadow:inset 0 1px 0 #fff,0 12px 24px color-mix(in srgb,var(--a) 22%,transparent)}
+.tile.t2 .ic{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.tile b{font-size:23px;margin:16px 0 7px}
+.tile .open{padding:10px 21px;background:linear-gradient(180deg,#2b2b31,#101014);
+box-shadow:0 10px 22px rgba(16,16,20,.24),inset 0 1px 0 rgba(255,255,255,.32)}
+.tile.t2 .open{background:linear-gradient(180deg,#ffffff,#e8e8ee);color:#101014}
+.homeDots i.on{background:var(--accent);width:22px}
+.homeWide{border-radius:var(--card-r)}
+
+/* ---------- card ruang lain: cover & isi lega ---------- */
+.gameCard{background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 55%),var(--glass);
+border:var(--glass-brd);box-shadow:var(--glass-sh)}
+.gameCard .cover{background:linear-gradient(165deg,rgba(255,255,255,.72),color-mix(in srgb,var(--accent) 12%,rgba(255,255,255,.4)))}
+#watchCards .cover{background:radial-gradient(110% 100% at 100% 0%,color-mix(in srgb,var(--accent) 36%,transparent),transparent 58%),linear-gradient(165deg,#26262d,#070709)}
+.gameCard .body{padding:16px 18px 18px}
+.fanMini{min-height:182px}
+.msg{border-radius:22px;padding:13px 17px}
+.msg.ai{background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(255,255,255,.60));border:1px solid rgba(255,255,255,.85);
+box-shadow:0 8px 20px rgba(16,16,20,.06),inset 0 1px 0 #fff}
+.msg.me{background:linear-gradient(180deg,#2b2b31,#101014);box-shadow:0 10px 22px rgba(16,16,20,.22),inset 0 1px 0 rgba(255,255,255,.3)}
+#focusClock{font-size:68px;font-weight:850}
+.pixelWrap{border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 12px 28px rgba(16,16,20,.10)}
+canvas{border-radius:24px}
+
+/* ---------- tabungan: tetap PENDEK, kaca hijau lembut ---------- */
+.goalCard{border-radius:112px 112px 34px 34px;
+background:radial-gradient(120% 70% at 100% 0%,rgba(16,185,129,.14),transparent 55%),
+linear-gradient(168deg,rgba(255,255,255,.92),rgba(255,255,255,.60));
+border:1px solid rgba(255,255,255,.88);
+box-shadow:0 16px 36px rgba(4,60,44,.14),inset 0 1px 0 #fff}
+.goalPhoto{height:104px;border-radius:112px 112px 26px 26px}
+.goalBody{padding:13px 16px 14px}
+.goalStats div{border-radius:17px;background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,255,255,.52));
+border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(16,16,20,.05)}
+.goalLeft{border-radius:19px}
+.pendingCard{border-radius:30px;box-shadow:0 16px 36px rgba(4,120,87,.16),inset 0 1px 0 rgba(255,255,255,.8)}
+.appBtn{border-radius:16px;transition:opacity .18s ease,transform .18s var(--ease)}
+.appBtn:active{opacity:.85;transform:scale(.97)}
+
+/* ---------- orbit kubah kecil: kaca asli blur ---------- */
+#nav::before{background:rgba(13,13,17,.34);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#nav::after{font-size:17px;font-weight:850;padding:0 4px 4px}
+#nav .ring{border-radius:40px 40px 36px 36px;
+background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(248,248,251,.62) 55%,rgba(240,240,246,.72));
+border:1px solid rgba(255,255,255,.88);
+box-shadow:0 -20px 48px rgba(16,16,20,.20),inset 0 1px 0 rgba(255,255,255,.98);
+backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+#nav [data-nav]{border-radius:19px;background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.48));
+border:1px solid rgba(255,255,255,.82);
+box-shadow:0 6px 16px rgba(16,16,20,.07),inset 0 1px 0 rgba(255,255,255,.95)}
+#nav [data-nav] svg{width:19px;height:19px;padding:5px;border-radius:13px;
+background:linear-gradient(155deg,color-mix(in srgb,var(--a) 20%,#fff),color-mix(in srgb,var(--a) 10%,rgba(255,255,255,.7)));
+box-shadow:inset 0 1px 0 #fff}
+#nav [data-nav] span{font-size:10px;font-weight:800}
+#nav [data-nav].on{background:linear-gradient(180deg,#2b2b31,#101014);border-color:#101014;
+box-shadow:0 12px 26px rgba(16,16,20,.28),inset 0 1px 0 rgba(255,255,255,.32)}
+#nav [data-nav]:active{opacity:.78}
+#orbitBtn{width:78px;height:78px;
+background:linear-gradient(155deg,rgba(255,255,255,.80),rgba(255,255,255,.52));
+border:1px solid rgba(255,255,255,.88);color:var(--ink);
+box-shadow:0 16px 36px rgba(16,16,20,.20),inset 0 1px 0 rgba(255,255,255,.98);
+backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+transition:background .3s ease,color .3s ease,opacity .18s ease}
+#orbitBtn:active{opacity:.82}
+#nav.open #orbitBtn{background:linear-gradient(180deg,#2b2b31,#101014);border-color:#101014;
+box-shadow:0 16px 36px rgba(16,16,20,.34),inset 0 1px 0 rgba(255,255,255,.32)}
+
+/* ---------- layar masuk & welcome: kaca gelap premium ---------- */
+.lock{background:
+radial-gradient(90% 44% at 50% -8%,rgba(255,255,255,.20),transparent 62%),
+radial-gradient(80% 40% at 100% 108%,rgba(100,116,139,.28),transparent 62%),
+linear-gradient(180deg,#101014,#050506 70%)}
+.lock-logo-ring{border:1px solid rgba(255,255,255,.34);
+box-shadow:0 0 0 8px rgba(255,255,255,.045),0 28px 56px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.35)}
+.lock-name{font-size:38px;font-weight:850}
+.lock-chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.20);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lock-panel{border-radius:34px;padding:22px;
+background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.055));
+border:1px solid rgba(255,255,255,.20);
+box-shadow:0 24px 52px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.30);
+backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.lock-panel .btn{background:linear-gradient(180deg,#ffffff,#e7e7ed);color:#0a0a0d;
+box-shadow:0 16px 34px rgba(0,0,0,.44),inset 0 1px 0 #fff}
+.lock-alt{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.20);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.26);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+transition:transform .18s var(--ease),opacity .18s ease}
+.lock-alt:active{transform:scale(.97);opacity:.88}
+.pin-pad button{background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.07));
+border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.30);
+transition:transform .18s var(--ease),opacity .18s ease,background-color .2s ease}
+.pin-pad button:active{transform:scale(.96);opacity:.9;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.pin-dots i.on{transform:scale(1.12);animation:none;box-shadow:0 0 0 5px rgba(255,255,255,.10),0 0 18px rgba(255,255,255,.5)}
+#faceToast{background:rgba(16,16,20,.86);border:1px solid rgba(255,255,255,.18);
+box-shadow:0 16px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.24);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#welcome{background:
+radial-gradient(90% 46% at 12% -6%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%),
+radial-gradient(120% 52% at 50% 116%,rgba(16,16,20,.42),transparent 60%),
+linear-gradient(172deg,#fdfdfe,#eef0f4 48%,#d8d8e1)}
+.welcome-logo{border:3px solid rgba(255,255,255,.94);
+box-shadow:0 22px 48px rgba(16,16,20,.24),inset 0 1px 0 rgba(255,255,255,.9)}
+#welcomeTitle{font-size:27px;font-weight:850}
+
+/* roda putar tetap hitam putih, bayangan lebih lembut */
+.spinWheel{box-shadow:0 18px 40px rgba(16,16,20,.22),inset 0 0 0 2px rgba(255,255,255,.7)}
+.spinHub{box-shadow:0 10px 22px rgba(16,16,20,.26),inset 0 1px 0 #fff}
+
+/* ---------- mode malam: kaca gelap dalam, semua kotak kena ---------- */
+html[data-theme="dark"]{--ink:#f5f5f7;--mut:#b8b8c0;--line:rgba(255,255,255,.12);
+--glass:linear-gradient(155deg,rgba(46,46,54,.88),rgba(26,26,32,.84) 55%,rgba(34,34,42,.88));
+--glass-brd:1px solid rgba(255,255,255,.15);
+--glass-sh:0 16px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -16px 28px rgba(0,0,0,.28)}
+html[data-theme="dark"] body::before{background:
+radial-gradient(90% 46% at 12% -6%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 62%),
+radial-gradient(80% 42% at 96% 12%,rgba(100,116,139,.26),transparent 60%),
+radial-gradient(120% 52% at 50% 116%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 60%),
+linear-gradient(172deg,#1d1d23 0%,#121216 46%,#0a0a0d 80%,#050506 100%)}
+html[data-theme="dark"] body::after{opacity:.45;background-image:
+radial-gradient(70% 34% at 88% 96%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 65%),
+radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.4px)}
+html[data-theme="dark"] #glow{opacity:.22}
+html[data-theme="dark"] .topPill{background:linear-gradient(155deg,rgba(52,52,60,.72),rgba(28,28,34,.58));
+border-color:rgba(255,255,255,.17);
+box-shadow:0 16px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="dark"] .topPillClock{background:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] .avatar{border-color:rgba(255,255,255,.28);
+box-shadow:0 0 0 6px rgba(255,255,255,.07),0 18px 38px rgba(0,0,0,.55)}
+html[data-theme="dark"] .homeChips span{background:linear-gradient(155deg,rgba(46,46,54,.88),rgba(26,26,32,.82));
+border-color:rgba(255,255,255,.15);box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="dark"] .card{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%),var(--glass)}
+html[data-theme="dark"] .card::before,html[data-theme="dark"] .tile::before,
+html[data-theme="dark"] .goalCard::before,html[data-theme="dark"] .gameCard::before{
+background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 34%)}
+html[data-theme="dark"] .tile.t0,html[data-theme="dark"] .tile.t1{color:var(--ink);border-color:rgba(255,255,255,.16);
+background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--a) 26%,transparent),transparent 56%),
+linear-gradient(158deg,rgba(48,48,56,.92),rgba(26,26,32,.88));
+box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] .tile.t2{border-color:rgba(255,255,255,.18)}
+html[data-theme="dark"] .tile .ic{background:color-mix(in srgb,var(--a) 30%,rgba(255,255,255,.08));
+border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="dark"] .tile.t2 .ic{color:#fff}
+html[data-theme="dark"] .tile .desc{color:var(--mut)}
+html[data-theme="dark"] .tile.t2 .desc{color:rgba(255,255,255,.64)}
+html[data-theme="dark"] .tile .open{background:linear-gradient(180deg,#ffffff,#e7e7ed);color:#101014}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
+background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.16);color:var(--ink);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{
+background:rgba(255,255,255,.11);border-color:color-mix(in srgb,var(--accent) 60%,#fff);
+box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 24%,transparent)}
+html[data-theme="dark"] .btn:not(.main):not(.dark){background:linear-gradient(180deg,#ffffff,#e7e7ed);color:#101014;
+box-shadow:0 14px 30px rgba(0,0,0,.46),inset 0 1px 0 #fff}
+html[data-theme="dark"] .btn.dark{background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.07));
+color:var(--ink);border:1px solid rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="dark"] .badge,html[data-theme="dark"] .chips button{
+background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.07));
+border-color:rgba(255,255,255,.16);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] .chips button.on{background:linear-gradient(180deg,#ffffff,#e7e7ed);color:#101014;border-color:#fff}
+html[data-theme="dark"] .gameCard{background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 55%),var(--glass)}
+html[data-theme="dark"] .gameCard .cover{background:linear-gradient(165deg,rgba(255,255,255,.10),color-mix(in srgb,var(--accent) 16%,rgba(255,255,255,.04)))}
+html[data-theme="dark"] .msg.ai{background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.07));border-color:rgba(255,255,255,.15)}
+html[data-theme="dark"] .msg.me{background:linear-gradient(180deg,#ffffff,#e7e7ed);color:#101014}
+html[data-theme="dark"] .goalCard{color:var(--ink);border-color:rgba(255,255,255,.16);
+background:radial-gradient(120% 70% at 100% 0%,rgba(16,185,129,.20),transparent 55%),
+linear-gradient(168deg,rgba(42,48,46,.94),rgba(24,28,27,.90));
+box-shadow:0 18px 40px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] .goalStats div{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);box-shadow:none}
+html[data-theme="dark"] .goalMoney .saved{color:#6ee7b7}
+html[data-theme="dark"] .goalLeft{background:linear-gradient(150deg,rgba(6,78,59,.72),rgba(6,60,46,.5));border-color:rgba(110,231,183,.35);color:#d1fae5}
+html[data-theme="dark"] .goalLeft span{color:#a7f3d0}
+html[data-theme="dark"] .pendingCard{background:linear-gradient(150deg,rgba(6,78,59,.82),rgba(6,60,46,.6));color:#d1fae5;border-color:rgba(110,231,183,.4)}
+html[data-theme="dark"] .pendingCard span{color:#a7f3d0}
+html[data-theme="dark"] #nav .ring{background:linear-gradient(180deg,rgba(44,44,52,.80),rgba(24,24,30,.74));
+border-color:rgba(255,255,255,.17);
+box-shadow:0 -20px 48px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="dark"] #nav [data-nav]{color:var(--ink);
+background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.06));
+border-color:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"] #nav [data-nav] svg{background:color-mix(in srgb,var(--a) 32%,rgba(255,255,255,.08));box-shadow:none}
+html[data-theme="dark"] #nav [data-nav].on{background:linear-gradient(180deg,#ffffff,#e7e7ed);color:#101014;border-color:#fff}
+html[data-theme="dark"] #nav [data-nav].on svg{color:#101014;background:rgba(16,16,20,.09)}
+html[data-theme="dark"] #orbitBtn{background:linear-gradient(155deg,rgba(52,52,60,.82),rgba(28,28,34,.72));
+color:var(--ink);border-color:rgba(255,255,255,.18);
+box-shadow:0 16px 38px rgba(0,0,0,.54),inset 0 1px 0 rgba(255,255,255,.17)}
+html[data-theme="dark"] #nav.open #orbitBtn{background:linear-gradient(180deg,#ffffff,#e7e7ed);color:#101014;border-color:#fff}
+html[data-theme="dark"] #welcome{background:
+radial-gradient(90% 46% at 12% -6%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 62%),
+linear-gradient(172deg,#1d1d23,#0a0a0d 78%)}
+html[data-theme="dark"] .homeDots i{background:rgba(255,255,255,.28)}
+html[data-theme="dark"] .homeDots i.on{background:#fff}
+html[data-theme="dark"] .bar{background:rgba(255,255,255,.14)}
+@media (prefers-reduced-motion:reduce){
+section[data-page]:not(.hidden),section[data-page]:not(.hidden)>.card{animation:none}
+*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head><body data-room="home">
 <div id="faceHidden" aria-hidden="true"><video id="faceVideo" autoplay playsinline muted></video></div><div id="faceToast" class="hidden" role="status"><span id="faceStatus"></span></div>
 <section id="lock" class="lock"><div class="lock-inner">
@@ -655,7 +1000,7 @@ html[data-theme="dark"] .themeSwitch i{transform:translateX(28px);background:#17
 </div></section>
 
 <div id="welcome"><div class="welcome-ring"></div><div class="welcome-in"><div class="logoImg welcome-logo" role="img" aria-label="Logo RURU"></div><h1 id="welcomeTitle">Halo tuan</h1><p id="welcomeSub">Dexlite AI siap.</p></div></div><div id="glow"></div><main id="app" class="wrap hidden">
-<header><div class="row"><div style="flex:1;min-width:0"><p id="date"></p><h1 id="greeting">Selamat siang,<br>Ruru.</h1><p class="muted">Tabungan, kesehatan, catatan, kalender, fokus, jualan, asisten, game, nonton, musik, belajar, kenangan, belanja, ide, proyek, kasir, galeri, cadangan, CCTV, rumah, siber, pengaturan, dan pengingat — semua ruangmu ada di orbit bawah.</p></div><div class="logoImg avatar" role="img" aria-label="Logo RURU"></div></div></header>
+<header class="topHero"><div class="topPill"><div class="logoImg topPillLogo" role="img" aria-label="Logo RURU"></div><div class="topPillText"><b>Dexlite AI</b><span>Halo tuan</span></div><span class="topPillClock" id="homeClock">--.--</span></div><div class="heroRow"><div class="heroText"><p id="date"></p><h1 id="greeting">Selamat siang,<br>Ruru.</h1><p class="muted">24 ruang pribadi dalam satu tempat — dari tabungan sampai asisten. Pindah ruang lewat tombol Menu di bawah.</p></div><div class="logoImg avatar" role="img" aria-label="Logo RURU"></div></div></header>
 
 <section data-page="home">
 <div class="homeChips"><span>▦ <b id="chipSchedule">0 jadwal hari ini</b></span><span>◷ <b id="chipFocus">Fokus 0 menit hari ini</b></span><span>✎ <b id="chipNote">Catatan hari ini belum ditulis</b></span><span>⚒ <b id="chipProject">0 proyek berjalan</b></span></div>
@@ -715,7 +1060,7 @@ html[data-theme="dark"] .themeSwitch i{transform:translateX(28px);background:#17
 <script>
 const $=id=>document.getElementById(id);let D=JSON.parse(localStorage.getItem('wpr_data')||'{"goals":[],"reminder":{},"profile":{},"runs":[],"games":[]}');const save=()=>localStorage.setItem('wpr_data',JSON.stringify(D));const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function updateLockClock(){const d=new Date(),pad=n=>String(n).padStart(2,'0');$('lockClock').textContent=pad(d.getHours())+'.'+pad(d.getMinutes());const hari=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],bln=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];$('lockDate').textContent=hari[d.getDay()]+', '+d.getDate()+' '+bln[d.getMonth()];const g=$('lockGreet');if(g)g.textContent='Halo tuan, selamat '+(d.getHours()<11?'pagi':d.getHours()<15?'siang':d.getHours()<19?'sore':'malam')+'...'}
+function updateLockClock(){const d=new Date(),pad=n=>String(n).padStart(2,'0');$('lockClock').textContent=pad(d.getHours())+'.'+pad(d.getMinutes());var _hc=$('homeClock');if(_hc)_hc.textContent=pad(d.getHours())+'.'+pad(d.getMinutes());const hari=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],bln=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];$('lockDate').textContent=hari[d.getDay()]+', '+d.getDate()+' '+bln[d.getMonth()];const g=$('lockGreet');if(g)g.textContent='Halo tuan, selamat '+(d.getHours()<11?'pagi':d.getHours()<15?'siang':d.getHours()<19?'sore':'malam')+'...'}
 function setRing(state){const r=$('lockRing');if(!r)return;r.classList.remove('scanning','recognized','failed');if(state)r.classList.add(state)}
 let faceBusy=false,autoFaceTried=false,faceAttempt=0,lockMode='face';
 let pinEntry='',pinFirst='',pinStage='enter',pinBusy=false,pinReturnToApp=false;
