@@ -1,4 +1,4 @@
-const C = 'dexlite-v55-ngoding-lega';
+const C = 'dexlite-v56-card-coding';
 /* Cache pengenal wajah: nama tetap, TIDAK dihapus saat versi aplikasi naik,
    supaya script + model wajah tidak perlu diunduh ulang tiap update. */
 const FACE_CACHE = 'dexlite-face-v1';
