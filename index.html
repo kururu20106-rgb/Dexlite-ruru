@@ -691,6 +691,13 @@ section[data-page="save"] .card{border-radius:34px}
 #games .gameCard,#watchCards .gameCard,#musicCards .gameCard,#studyCards .gameCard,#memoryCards .gameCard,#shopCards .gameCard,#ideaCards .gameCard,#projectCards .gameCard,#sellCards .gameCard,#cctvCards .gameCard,#smartCards .gameCard{flex:0 0 84%!important;min-height:300px}
 #productCards .gameCard{flex:0 0 74%!important}
 @media (prefers-reduced-motion:reduce){body,#glow,section[data-page] h1,section[data-page] .card,section[data-page] .btn{transition:none}}
+
+/* ---------- cover card pas, tidak raksasa/kemakan ---------- */
+.gameCard .cover{position:relative!important;overflow:hidden!important;height:210px;flex:none}
+.gameCard .cover img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center;margin:0!important;border-radius:0!important}
+.gameCard .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.62));pointer-events:none}
+.gameCard .cover b{position:relative;z-index:1;color:#fff;max-width:100%;overflow-wrap:anywhere}
+.gameCard .body{position:relative;z-index:1}
 </style></head><body data-room="home">
 <div id="faceHidden" aria-hidden="true"><video id="faceVideo" autoplay playsinline muted></video></div><div id="faceToast" class="hidden" role="status"><span id="faceStatus"></span></div>
 <section id="lock" class="lock"><div class="lock-inner">
@@ -817,7 +824,8 @@ async function addGallery(){try{const src=await fileData($('galPhoto').files[0],
 function exportData(){const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-website-pribadi-ruru.json';a.click()}
 async function importData(){const f=$('backupFile').files[0];if(!f)return alert('Pilih file cadangan dulu');try{D=JSON.parse(await f.text());save();render();alert('Data berhasil dipulihkan')}catch(e){alert('File cadangan tidak terbaca')}}
 
-function renderWatch(){const el=$('watchCards');if(!el)return;D.watch=D.watch||[];el.innerHTML=D.watch.map((w,i)=>`<div class="gameCard"><div class="cover">${w.cover?`<img src="${w.cover}">`:''}<b>${w.name}</b></div><div class="body"><button class="btn" onclick="open('${w.url}','_blank')">Tonton sekarang</button><button class="btn dark" onclick="D.watch.splice(${i},1);save();render()">Hapus</button></div></div>`).join('')||'<div class="card muted" style="flex:0 0 80%">Belum ada aplikasi nonton. Tambah Melolo, YouTube, TikTok, atau link sendiri di bawah.</div>';initWatchCards()}
+function ytThumb(u){const m=String(u||'').match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':''}
+function renderWatch(){const el=$('watchCards');if(!el)return;D.watch=D.watch||[];el.innerHTML=D.watch.map((w,i)=>{const cover=(w.cover&&!ytThumb(w.cover))?w.cover:(ytThumb(w.cover)||ytThumb(w.url));return `<div class="gameCard"><div class="cover">${cover?`<img src="${cover}" alt="">`:''}<b>${w.name}</b></div><div class="body"><button class="btn" onclick="open('${w.url}','_blank')">Tonton sekarang</button><button class="btn dark" onclick="D.watch.splice(${i},1);save();render()">Hapus</button></div></div>`}).join('')||'<div class="card muted" style="flex:0 0 80%">Belum ada aplikasi nonton. Tambah Melolo, YouTube, TikTok, atau link sendiri di bawah.</div>';initWatchCards()}
 function addWatch(){const n=$('watchName').value.trim(),u=$('watchUrl').value.trim();if(!n||!u)return alert('Isi nama dan link dulu');D.watch=D.watch||[];D.watch.push({name:n,url:u,cover:$('watchCover').value.trim()});save();render()}
 function initWatchCards(){const el=$('watchCards');if(!el||el.children.length<2)return;if(el.dataset.loopFor===String((D.watch||[]).length))return;el.dataset.loopFor=String((D.watch||[]).length);const kids=[...el.children];kids.forEach(k=>el.appendChild(k.cloneNode(true)));kids.forEach(k=>el.insertBefore(k.cloneNode(true),el.firstChild));const setW=()=>kids.reduce((a,k)=>a+k.offsetWidth+16,0);requestAnimationFrame(()=>{el.scrollLeft=setW()});el.onscroll=()=>{const w=setW();if(el.scrollLeft<w*.5)el.scrollLeft+=w;else if(el.scrollLeft>w*1.5)el.scrollLeft-=w}}
 
