@@ -1,4 +1,4 @@
-const C = 'dexlite-v46-animasi-halus-penyambutan';
+const C = 'dexlite-v47-nonton-aplikasi';
 /* Cache pengenal wajah: nama tetap, TIDAK dihapus saat versi aplikasi naik,
    supaya script + model wajah tidak perlu diunduh ulang tiap update. */
 const FACE_CACHE = 'dexlite-face-v1';
