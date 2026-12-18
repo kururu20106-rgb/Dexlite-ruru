@@ -698,6 +698,53 @@ section[data-page="save"] .card{border-radius:34px}
 .gameCard .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.62));pointer-events:none}
 .gameCard .cover b{position:relative;z-index:1;color:#fff;max-width:100%;overflow-wrap:anywhere}
 .gameCard .body{position:relative;z-index:1}
+
+/* ---------- card tiap ruang beda bentuk ---------- */
+/* Beranda: busur/kipas (sudah) | Tabungan: biasa bertumpuk besar */
+#goals{display:block!important;margin:0;padding:4px 0 10px;overflow:visible}
+#goals>*{flex:none!important;margin:0 0 18px!important}
+/* Game & Nonton: horizontal besar modern / sinema lebar */
+#games .gameCard{flex:0 0 84%!important}
+#watchCards .gameCard{flex:0 0 88%!important}
+#watchCards .cover{height:190px!important}
+/* Musik: album sempit membulat */
+#musicCards .gameCard{flex:0 0 62%!important;border-radius:48px!important}
+#musicCards .cover{height:180px!important;border-radius:48px 48px 0 0}
+/* Belajar & Belanja & Rumah Pintar: grid 2 kolom */
+#studyCards,#shopCards,#smartCards{display:grid!important;grid-template-columns:1fr 1fr;gap:14px;overflow:visible;padding:8px 0 20px}
+#studyCards .gameCard,#shopCards .gameCard,#smartCards .gameCard{flex:none!important;min-height:0!important}
+#studyCards .cover,#shopCards .cover,#smartCards .cover{height:110px!important}
+#studyCards .cover b,#shopCards .cover b,#smartCards .cover b{font-size:20px!important}
+/* Kenangan: polaroid miring horizontal */
+#memoryCards .gameCard{flex:0 0 76%!important;background:#fff!important;padding:12px 12px 4px!important;border-radius:10px!important;transform:rotate(-1.6deg)}
+#memoryCards .gameCard:nth-child(even){transform:rotate(1.6deg)}
+#memoryCards .cover{height:200px!important;border-radius:6px}
+/* Ide: sticky note miring grid */
+#ideaCards{display:grid!important;grid-template-columns:1fr 1fr;gap:16px;overflow:visible;padding:12px 2px 22px}
+#ideaCards .gameCard{flex:none!important;min-height:0!important;border-radius:6px!important;transform:rotate(-1.8deg)}
+#ideaCards .gameCard:nth-child(even){transform:rotate(1.8deg)}
+#ideaCards .cover{height:84px!important}
+/* Proyek & Catatan: biasa bertumpuk */
+#projectCards,#notes{display:block!important;margin:0;padding:4px 0 10px;overflow:visible}
+#projectCards .gameCard,#notes>*{flex:none!important;margin:0 0 18px!important;min-height:0!important}
+/* Kasir: produk grid kecil */
+#productCards{display:grid!important;grid-template-columns:1fr 1fr;gap:14px;overflow:visible;padding:8px 0 20px}
+#productCards .gameCard{flex:none!important;min-height:0!important}
+#productCards .cover{height:100px!important}
+#productCards .cover b{font-size:19px!important}
+/* Jualan: horizontal */
+#sellCards .gameCard{flex:0 0 78%!important}
+/* CCTV: monitor lebar bertumpuk */
+#cctvCards{display:block!important;overflow:visible;padding:4px 0 10px}
+#cctvCards .gameCard{flex:none!important;margin:0 0 18px!important;min-height:0!important;border-radius:18px!important}
+#cctvCards .cover{height:190px!important}
+/* Kalender: kartu tanggal horizontal sempit */
+#events>*{flex:0 0 62%!important}
+/* Galeri: grid foto */
+#gallery{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:8px 0 20px;overflow:visible}
+#gallery>*{flex:none!important;margin:0!important}
+/* Kesehatan/Fokus/Siber/Cadangan/Asisten/Pengaturan: card biasa khas ruangnya (bentuk dari bunglon) */
+section[data-page="focus"] .card{max-width:340px;margin-left:auto;margin-right:auto}
 </style></head><body data-room="home">
 <div id="faceHidden" aria-hidden="true"><video id="faceVideo" autoplay playsinline muted></video></div><div id="faceToast" class="hidden" role="status"><span id="faceStatus"></span></div>
 <section id="lock" class="lock"><div class="lock-inner">
